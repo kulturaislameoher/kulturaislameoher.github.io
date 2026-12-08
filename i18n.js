@@ -11,6 +11,7 @@ window.HX.setLang = l => { store.set('lang', l); location.reload(); };
 
 const D = {
   // Kulturë Islame Ohër
+  'Na ndiqni': 'Следете нè', 'Ligjëratat dhe njoftimet e reja.': 'Предавања и нови известувања.', 'Kanali ynë': 'Нашиот канал', 'Grupi ynë': 'Нашата група', 'Grupi në Telegram': 'Групата на Telegram', 'Njoftimet për dersët': 'Известувања за предавањата', 'Kanali në YouTube': 'Каналот на YouTube',
   "Kur'ani": 'Куранот', 'Dersi i radhës': 'Следно предавање', 'Numëruesi': 'Бројач', 'Kibla': 'Кибла', 'Kulturë Islame Ohër, kreu': 'Исламска култура Охрид, почетна',
   'Kulturë Islame': 'Исламска култура', 'Ohër': 'Охрид', 'Kulturë Islame Ohër': 'Исламска култура Охрид', 'Dersët': 'Предавања', 'Dersët javore': 'Неделни предавања',
   'Dersët në Kulturë Islame Ohër, çdo javë.': 'Предавањата во Исламска култура Охрид, секоја недела.', 'Të gjitha dersët →': 'Сите предавања →',
