@@ -92,6 +92,11 @@ const D = {
   'Lejo «Alarmet dhe kujtesat», që njoftimi të vijë saktë kur hyn koha e namazit': 'Дозволете «Аларми и потсетници», за известувањето да дојде точно на време',
   // muajt dhe ditët
   'Sot': 'Денес', 'Sot:': 'Денес:',
+  // Cilësimet (8 Dec, Kulturë Islame Ohër)
+  'Madhësia e tekstit': 'Големина на текстот', 'Për lutjet dhe dhikrin. Ekrani nuk zmadhohet me prekje.': 'За довите и зикрот. Екранот не се зголемува со допир.',
+  'A−  Më i vogël': 'A−  Помал', 'A+  Më i madh': 'A+  Поголем', 'Normal': 'Нормално', 'Kështu del teksti': 'Вака изгледа текстот',
+  'Pas Sabahut dhe 30 minuta para Akshamit': 'По сабах и 30 минути пред акшам', 'Çdo ditë një ajet tjetër': 'Секој ден друг ајет',
+  'Ndrysho ngjyrat': 'Светло или темно',
   // Numëruesi (8 Dec, Kulturë Islame Ohër)
   'Numëruesi i dhikrit': 'Бројач за зикр', 'herë': 'пати', 'Shtyp': 'Притисни', 'për të numëruar': 'за броење', 'Pa kufi': 'Без граница', 'Zero sot': 'Избриши денес',
   'Hiq një': 'Одземи еден', 'Zgjidh fjalën': 'Избери го зборот', 'Synimi': 'Цел',
