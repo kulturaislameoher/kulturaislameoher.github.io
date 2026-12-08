@@ -1,0 +1,168 @@
+/* Kultura Islame Ohër — stili "Liqeni" (8 Dhjetor 2026).
+   Pamje e re, e ndryshme nga Hoxhallarët: ngjyrat e logos (blu e errët + e kaltër e liqenit + diell i bardhë),
+   kënde të buta, kartela të pastra, butona të mëdhenj. Sjellja (zoomi, madhësia e tekstit, drita, gjuha, njoftimet) mbetet e njëjtë. */
+
+/* ---------- ngjyrat dhe shkronjat ---------- */
+:root[data-pal="ohri"]{--ko-navy:#0d2a40;--ko-teal:#3f8f97;--ko-lake:#5d9ba3;--ko-sky:#cfe6e8;--ko-blue:#1d5fd8;
+  --bg:#081826;--fg:#e9f3f4;--muted:#9bb3ba;--faint:#6d8790;--line:rgba(160,210,215,.12);--line2:rgba(160,210,215,.22);
+  --page:radial-gradient(130% 80% at 80% -10%,#15435a 0%,#0b2133 45%,#071420 100%);
+  --surface:rgba(15,40,58,.72);--surface2:rgba(21,52,72,.86);--sun:#6cc3c9;--sun-rgb:108,195,201;--sun-ink:#06202c;
+  --ko-card:#10304a;--ko-card2:#143a56;--ko-shadow:0 18px 40px -22px rgba(0,0,0,.65)}
+:root[data-pal="ohri"][data-theme="light"]{--bg:#eef5f5;--fg:#0d2a40;--muted:#557280;--faint:#8aa2ab;--line:rgba(13,42,64,.08);--line2:rgba(13,42,64,.14);
+  --page:radial-gradient(130% 70% at 85% -10%,#cfe6e8 0%,#eef5f5 50%,#f8fbfb 100%);
+  --surface:rgba(255,255,255,.92);--surface2:#ffffff;--sun:#2f7f88;--sun-rgb:47,127,136;--sun-ink:#ffffff;
+  --ko-card:#ffffff;--ko-card2:#f3f8f8;--ko-shadow:0 16px 36px -22px rgba(13,42,64,.35)}
+@media (prefers-color-scheme:light){:root[data-pal="ohri"]:not([data-theme="dark"]){--bg:#eef5f5;--fg:#0d2a40;--muted:#557280;--faint:#8aa2ab;--line:rgba(13,42,64,.08);--line2:rgba(13,42,64,.14);
+  --page:radial-gradient(130% 70% at 85% -10%,#cfe6e8 0%,#eef5f5 50%,#f8fbfb 100%);
+  --surface:rgba(255,255,255,.92);--surface2:#ffffff;--sun:#2f7f88;--sun-rgb:47,127,136;--sun-ink:#ffffff;
+  --ko-card:#ffffff;--ko-card2:#f3f8f8;--ko-shadow:0 16px 36px -22px rgba(13,42,64,.35)}}
+:root,:root[data-theme="light"]{--display:Brico,"Segoe UI",system-ui,sans-serif;--body:Jakarta,"Segoe UI",system-ui,sans-serif}
+body{letter-spacing:-.005em}
+h1,h2,h3{letter-spacing:-.018em}
+
+/* torn paper of the other app -> soft rounded shapes here */
+.torn{clip-path:none!important}
+
+/* ---------- koka ---------- */
+.top{background:color-mix(in srgb,var(--bg) 82%,transparent)!important;border-bottom:1px solid var(--line)}
+.ko-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.ko-brand img{width:42px!important;height:42px!important;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 4px 12px -4px rgba(0,0,0,.45)}
+.ko-name{display:grid;line-height:1.05}
+.ko-name b{font:800 16px/1.1 var(--display);letter-spacing:-.01em;color:var(--fg)}
+.ko-name small{font:600 11px/1.3 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--sun)}
+.nav a[aria-current="page"]{background:rgba(var(--sun-rgb),.16)!important;color:var(--sun)!important}
+
+/* ---------- menyja poshtë: kapsulë që noton ---------- */
+.tabs{left:10px!important;right:10px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;border-radius:24px;padding:6px 6px!important;
+  background:color-mix(in srgb,var(--bg) 88%,transparent)!important;border:1px solid var(--line2);box-shadow:0 18px 40px -18px rgba(0,0,0,.55)}
+.tabs a{border-radius:18px!important;color:var(--muted)!important;padding:7px 0 6px!important}
+.tabs a[aria-current="page"]{background:var(--sun)!important;color:var(--sun-ink)!important}
+.tabs a[aria-current="page"] svg path[opacity],.tabs a[aria-current="page"] svg rect[opacity],.tabs a[aria-current="page"] svg circle[opacity]{opacity:0}
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+
+/* ---------- KREU ---------- */
+.ko-hero{position:relative;overflow:hidden;padding:18px 0 26px;color:#fff;
+  background:radial-gradient(80% 60% at 50% 12%,#86c0c6 0%,transparent 70%),linear-gradient(180deg,#6aa9b0 0%,#4f8f97 55%,#2c6872 100%)}
+.ko-lake{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%;pointer-events:none}
+.ko-lake path{fill:#0d2a40;opacity:.10}.ko-lake path+path{opacity:.14}.ko-lake path+path+path{opacity:.18}
+.ko-hero-in{position:relative;z-index:1}
+.ko-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font:600 13px/1.3 var(--body);color:rgba(255,255,255,.85)}
+.ko-date{display:inline-flex;align-items:center;gap:8px}
+.ko-date::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
+.ko-kl{text-decoration:none;color:#fff;text-align:right}
+.ko-mark{display:grid;justify-items:center;text-align:center;gap:6px;margin:18px 0 8px}
+.ko-mark img{width:min(230px,60vw);height:auto;filter:drop-shadow(0 8px 18px rgba(13,42,64,.25))}
+.ko-mark small{font:700 11.5px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:#0d2a40;opacity:.75}
+.ko-mark h1{font:800 clamp(30px,8.4vw,46px)/1.02 var(--display);letter-spacing:-.02em;margin-top:6px;color:#fff}
+.ko-mark h1 em{font-style:normal;color:#0d2a40}
+.ko-hero .np{display:none!important}
+.ko-times{width:min(620px,100%);margin:16px auto 0}
+.ko-times .hnext{background:rgba(13,42,64,.82)!important;border:1px solid rgba(255,255,255,.16);border-radius:22px!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:none!important}
+.ko-times .hn-l b{color:#9fe0e5!important}
+.ko-times .hgrid{background:#fff!important;border-radius:22px!important;padding:6px!important;box-shadow:0 18px 36px -20px rgba(0,0,0,.55)!important}
+.ko-times .hcard{color:var(--ko-navy,#0d2a40)!important;border-radius:16px!important}
+.ko-times .hcard .hc-i svg{filter:none!important;color:#3f8f97}
+.ko-times .hcard .hc-n{opacity:.7}
+.ko-times .hcard.next{background:linear-gradient(180deg,#3f8f97,#2b6f78)!important;color:#fff!important;outline:none!important;transform:none!important;box-shadow:0 10px 18px -10px rgba(20,70,80,.8)!important}
+.ko-times .hcard.next .hc-i svg{color:#fff}
+html.lite .ko-times .hnext{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,.14)!important}
+
+/* six big buttons */
+.ko-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 6px}
+.ko-go{display:grid;justify-items:center;align-content:center;gap:9px;min-height:104px;padding:14px 6px;border-radius:22px;text-decoration:none;text-align:center;
+  background:var(--ko-card);color:var(--fg);border:1px solid var(--line2);box-shadow:var(--ko-shadow);font:700 14px/1.15 var(--body);transition:transform .15s}
+.ko-go:active{transform:scale(.97)}
+.ko-go svg{width:44px;height:44px;padding:10px;border-radius:15px;background:rgba(var(--sun-rgb),.14);color:var(--sun);box-sizing:border-box}
+.ko-go-sun{background:linear-gradient(160deg,#3f8f97,#245f6b);color:#fff;border-color:transparent}
+.ko-go-sun svg{background:rgba(255,255,255,.18);color:#fff}
+@media (min-width:760px){.ko-grid{grid-template-columns:repeat(6,1fr)}}
+
+.ko-sec{margin:26px 0 0}
+.ko-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 2px 12px}
+.ko-head h2{font:800 clamp(22px,5.6vw,28px)/1.1 var(--display)}
+.ko-head a{font:700 13.5px/1 var(--body);color:var(--sun);text-decoration:none}
+.ko-head span{font:500 14px/1.4 var(--body);color:var(--muted);width:100%}
+.ko-card,.ko-home .tile{background:var(--ko-card)!important;border:1px solid var(--line2)!important;border-radius:26px!important;box-shadow:var(--ko-shadow)!important;color:var(--fg)}
+.ko-home .tile .eyebrow{color:var(--sun)}
+.ko-home .hd-b{border-radius:18px!important}
+.ko-home .hd-b.now{background:linear-gradient(160deg,#3f8f97,#245f6b)!important;color:#fff!important}
+.ko-stats{justify-content:center!important;margin:26px 0 8px;color:var(--muted)!important}
+.ko-stats b{color:var(--fg)!important}
+
+/* hoxha card + topics: rounded */
+.pcard,.pc-hero,.pcards .pcard{border-radius:24px!important;overflow:hidden}
+.pc-tag,.pc-title .t1{border-radius:10px}
+.tp{border-radius:18px!important}
+
+/* ---------- elemente të përbashkëta ---------- */
+.page-head h1{font:800 clamp(32px,8vw,52px)/1.02 var(--display)}
+.page-head .eyebrow{color:var(--sun)}
+.mcta,.searchbox,.fchip,.btn,.sitem,.tile,.card,.sura,.ds-card,.ds-next,.ds-home,.ds-empty{border-radius:20px!important}
+.fchip{border-radius:999px!important}
+.mcta{background:var(--ko-card)!important;border:1px solid var(--line2)!important;box-shadow:var(--ko-shadow)!important;color:var(--fg)!important}
+.mcta .mcta-ic{border-radius:14px!important;background:rgba(var(--sun-rgb),.14)!important;color:var(--sun)!important}
+.btn-sun{background:var(--sun)!important;color:var(--sun-ink)!important}
+
+/* namazi: the paper becomes a clean rounded card */
+.tkpaper{border-radius:28px!important;background:var(--ko-card)!important;color:var(--fg)!important;border:1px solid var(--line2);box-shadow:var(--ko-shadow)!important}
+.tkpaper .tknote{color:var(--muted)!important}
+
+/* dhikri: lake instead of the blue wall, rounded card instead of the pinned paper */
+#v-dhikri .dwall,#v-dhikri.eve .dwall{background:radial-gradient(110% 80% at 50% 0%,#2f7680,transparent 70%),linear-gradient(180deg,#0d2a40,#123a52 60%,#1d5866)!important}
+#v-dhikri .dw-paper{transform:none!important;border-radius:28px!important;background:#fff!important;color:var(--ko-navy,#0d2a40)!important;box-shadow:0 30px 60px -28px rgba(0,0,0,.65)!important}
+#v-dhikri .dw-paper::before,#v-dhikri .dw-paper::after{display:none!important}
+#v-dhikri .dw-pin{display:none}
+#v-dhikri .dw-beam{opacity:.5}
+#v-dhikri .seg button{border-radius:999px!important;clip-path:none!important}
+
+/* ---------- Dersët javore ---------- */
+.ds-next,.ds-home{display:grid;gap:4px;padding:18px 20px;margin:0 0 16px;text-decoration:none;color:#fff;
+  background:linear-gradient(150deg,#3f8f97,#1f5866);box-shadow:var(--ko-shadow)}
+.ds-next small,.ds-home small{font:700 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#bfeaee}
+.ds-next b,.ds-home b{font:800 22px/1.2 var(--display)}
+.ds-next span,.ds-home span{opacity:.9}
+.ds-home em{font-style:normal;font:700 13px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;margin-top:8px;color:#fff;opacity:.9}
+.ds-list{display:grid;gap:10px;margin:0 0 22px}
+.ds-card{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;padding:14px 16px;background:var(--ko-card);border:1px solid var(--line2);box-shadow:var(--ko-shadow)}
+.ds-card.on{border-color:var(--sun);box-shadow:inset 4px 0 0 var(--sun),var(--ko-shadow)}
+.ds-day{display:grid;gap:2px}
+.ds-day b{font:700 15px/1.2 var(--display)}
+.ds-day span{font:800 24px/1 var(--display);color:var(--sun)}
+.ds-txt{display:grid;gap:3px}
+.ds-txt b{font:700 16.5px/1.3 var(--display)}
+.ds-txt small{color:var(--muted)}
+.ds-txt i{font-style:normal;opacity:.85;font-size:14px}
+.ds-empty{padding:26px 20px;text-align:center;background:var(--ko-card);border:1px dashed var(--line2);font-weight:600;color:var(--muted)}
+@media (max-width:420px){.ds-card{grid-template-columns:96px 1fr}.ds-day span{font-size:21px}}
+
+/* ---------- fundi i faqes ---------- */
+.ko-foot{display:flex;align-items:center;gap:12px}
+.ko-foot img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+.ko-foot b{font:800 18px/1.1 var(--display)}
+.onb-logo.ko-onb{width:128px;height:128px;border-radius:50%;object-fit:cover}
+
+/* ---------- everything that had torn-paper edges: clean and rounded ---------- */
+.chip,.act,.fchip,.tap .num,.dw-go span,.card.hdc,.hc-box,.hc-ph,.dk,.env,.env-open .env-ban,.nboard,.dtk-h,.dtk-b,.hero-cta .btn,.soc,
+.htimes .hcard,.tp .ticon,.hx .av,.htimes .hgrid,.tile,.tp,.hx,.dk-box,#dl .dz .dz-no{-webkit-clip-path:none!important;clip-path:none!important}
+.tile,.tp,.dk,.env,.nboard,.dtk-h,.dtk-b,.card.hdc,.dk-box,.env-open .env-ban{border-radius:22px!important}
+.chip,.act,.fchip{border-radius:999px!important;background:rgba(var(--sun-rgb),.12)!important;color:var(--fg)!important;border:1px solid var(--line2)!important;font-weight:700!important}
+.fchip[aria-pressed="true"]{background:var(--sun)!important;color:var(--sun-ink)!important;border-color:transparent!important}
+.htimes .hcard{border-radius:16px!important}
+.dw-go span,.tap .num,#dl .dz .dz-no{border-radius:14px!important;transform:translate(-50%,-50%)!important}
+.dw-go span{transform:none!important}
+.tp .ticon,.hx .av{border-radius:14px!important}
+
+/* hijri date on Kreu: only the date, small */
+.ko-kl .kl-eic,.ko-kl .mcta-go,.ko-kl .kl-er{display:none}
+.ko-kl .kl-et{display:grid;justify-items:end;gap:2px}
+.ko-kl .kl-et small{font:700 10px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:#0d2a40;opacity:.7}
+.ko-kl .kl-et b{font:700 13px/1.2 var(--body);color:#fff}
+
+.ko-times .hcard .hc-n,.ko-times .hcard .hc-t{color:#0d2a40!important}
+.ko-times .hcard.next .hc-n,.ko-times .hcard.next .hc-t{color:#fff!important}
+.ko-mark h1{text-shadow:0 2px 14px rgba(13,42,64,.25)}
+.icon-btn{color:var(--fg)!important;border-color:var(--line2)!important;background:var(--ko-card)!important}
+#v-dhikri .dw-quick a,#v-dhikri .dw-quick button{background:rgba(255,255,255,.94)!important;color:#0d2a40!important;border:none!important;border-radius:999px!important;clip-path:none!important}
+#v-dhikri .dw-go{border-radius:18px!important;-webkit-clip-path:none!important;clip-path:none!important;background:#fff!important;color:#0d2a40!important}
+#v-dhikri .dw-go span{background:#3f8f97!important;color:#fff!important}
+#v-dhikri .dw-side{color:#fff!important}
