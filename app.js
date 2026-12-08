@@ -597,8 +597,8 @@ function vFiltered() {
   // Bekir Halimi, Sadullah, Omer, Zekerija … (HOXORD), then all the others by date as before
   // user 5 Dec (later): "Të gjithë hoxhallarët" = ONE video of each hoxha (not all of Jusuf's to the end);
   // with a topic chosen the hoxhas take turns (1 of each, then the next of each …)
-  // Kulturë Islame Ohër: one hoxha only -> all his lectures (not "one of each hoxha")
-  if (!vHx && !nq.length && V.groups.length > 1) {
+  // Kulturë Islame Ohër: all lectures in the channel's order (newest first), not "one of each hoxha"
+  if (!window.KO && !vHx && !nq.length) {
     const by = {}; l.forEach(v => (by[v.g] = by[v.g] || []).push(v));
     const ks = Object.keys(by).sort((a, b) => ((HOXORD.indexOf(a) + 1 || 99) - (HOXORD.indexOf(b) + 1 || 99)) || ((G[b] || {}).c || 0) - ((G[a] || {}).c || 0));
     if (!vTp) return ks.map(k => by[k][0]);
@@ -609,7 +609,7 @@ function vFiltered() {
 }
 function videoCard(v) {
   const g = G[v.g];
-  return `<button class="v" data-vid="${v.id}" data-s="${v.s}"><span class="th"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="" onerror="this.remove()"><span class="dur">${fmt(v.d)}</span><span class="play"><span>${ICON.play}</span></span></span>
+  return `<button class="v" data-vid="${v.id}" data-s="${v.s}"><span class="th"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="" onerror="this.remove()"><span class="dur">${fmt(v.d)}</span>${v.l ? `<span class="vlang">${v.l === 'mk' ? 'МК' : 'SQ'}</span>` : ''}<span class="play"><span>${ICON.play}</span></span></span>
     <span class="vt">${esc(v.t)}</span><span class="vh">${esc(g ? g.n : '')}</span></button>`;
 }
 function videos() {
@@ -718,7 +718,7 @@ function hoxhaPage(k) {
       <div class="pf-who"><small>${LANG === 'mk' ? 'Хоџа' : 'Hoxhë'}</small><h1>${esc(P.name)}</h1><p>${esc(P.sub)}</p></div>
       <div class="pf-acts">
         ${n ? `<a class="btn btn-sun" href="#video-hx-${k}">${PLAY}${LANG === 'mk' ? 'Предавања' : 'Ligjëratat'} <em>${n}</em></a>` : ''}
-        ${g && g.pl ? `<a class="btn btn-line" href="https://www.youtube.com/playlist?list=${encodeURIComponent(g.pl)}" target="_blank" rel="noopener">${ICON.yt}${LANG === 'mk' ? 'На YouTube' : 'Në YouTube'} ↗</a>` : ''}
+        ${g && g.pl ? `<a class="btn btn-line" href="${window.KO ? KO.yt : 'https://www.youtube.com/playlist?list=' + encodeURIComponent(g.pl)}" target="_blank" rel="noopener">${ICON.yt}${LANG === 'mk' ? 'На YouTube' : 'Në YouTube'} ↗</a>` : ''}
       </div>
       <div class="pf-facts">${P.facts.map(([a, b]) => `<div class="pf-fact"><small>${esc(a)}</small><b>${esc(b)}</b></div>`).join('')}</div>
       ${P.sec.map(sec).join('')}

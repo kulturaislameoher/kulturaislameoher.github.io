@@ -3,8 +3,7 @@
 (() => {
   const K = 'sabahudin';
   const V = window.VID || { groups: [], videos: [], topics: [] };
-  V.groups = V.groups.filter(g => g.k === K).map(g => Object.assign({}, g, { n: 'Hoxhë Sabahudin Zeqiri' }));
-  V.videos = V.videos.filter(v => v.g === K);
+  // data/videos.js holds only this centre's lectures (channel @islamska.kultura + hoxhë Sabahudin's Albanian ones): keep every group
   const cnt = {}; V.videos.forEach(v => (v.tp || []).forEach(t => cnt[t] = (cnt[t] || 0) + 1));
   V.topics = (V.topics || []).map(t => Object.assign({}, t, { c: cnt[t.k] || 0 }));
   window.VID = V;
@@ -22,5 +21,5 @@
     sec: [{ h: 'Живот и школување', p: ['Хоџа Сабахудин Зеќири е роден на 6 март 1994 година во Охрид, каде што и живее.',
       'Исламските студии ги завршил на Исламскиот универзитет во Медина, на Факултетот за хадис.'] }]
   });
-  window.KO = { hoxha: K, name: 'Kulturë Islame Ohër', nameMk: 'Исламска култура Охрид', city: 'oher' };
+  window.KO = { yt: 'https://www.youtube.com/@islamska.kultura', hoxha: K, name: 'Kulturë Islame Ohër', nameMk: 'Исламска култура Охрид', city: 'oher' };
 })();
