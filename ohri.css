@@ -45,6 +45,11 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
   background:radial-gradient(80% 60% at 50% 12%,#86c0c6 0%,transparent 70%),linear-gradient(180deg,#6aa9b0 0%,#4f8f97 55%,#2c6872 100%)}
 .ko-lake{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%;pointer-events:none}
 .ko-lake path{fill:#0d2a40;opacity:.10}.ko-lake path+path{opacity:.14}.ko-lake path+path+path{opacity:.18}
+/* user 8 Dec: something behind in the blue: Ohrid's mountains over the lake + a mosque with its minaret (soft, same colours) */
+.ko-mts{position:absolute;left:0;right:0;bottom:44%;width:100%;height:24%;pointer-events:none}
+.ko-mts .far{fill:#e8f6f7;opacity:.26}.ko-mts .near{fill:#0d2a40;opacity:.17}
+.ko-mosque{position:absolute;left:max(12px,7%);bottom:calc(44% + 8%);width:clamp(70px,18vw,150px);height:auto;pointer-events:none;fill:#0d2a40;opacity:.3}
+@media (max-width:600px){.ko-mosque{bottom:calc(44% + 14%);width:64px;left:10px;opacity:.34}}
 .ko-hero-in{position:relative;z-index:1}
 .ko-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font:600 13px/1.3 var(--body);color:rgba(255,255,255,.85)}
 .ko-date{display:inline-flex;align-items:center;gap:8px}
