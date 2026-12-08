@@ -31,7 +31,7 @@ window.PROFILES = {
   sabahudin: {
     name: 'Sabahudin Zeqiri', tag: 'Hoxhë Sabahudin Zeqiri', t1: 'Fakulteti i Hadithit,', t2: 'Medinë.',
     sub: 'Nga Ohri. Studimet islame në Universitetin Islamik të Medinës.',
-    img: 'img/profil/sabahudin.webp?v=2', col: ['#7a2d4f', '#167a7a', '#d9653b'],
+    img: 'img/profil/sabahudin.webp?v=3', col: ['#7a2d4f', '#167a7a', '#d9653b'],
     facts: [['Lindi', '6 mars 1994, Ohër'], ['Jeton', 'Ohër'], ['Studimet', 'Universiteti Islamik i Medinës'], ['Fakulteti', 'Fakulteti i Hadithit']],
     sec: [
       { h: 'Jeta dhe shkollimi', p: ['Hoxhë Sabahudin Zeqiri ka lindur më 6 mars 1994 në Ohër, ku edhe jeton.',
