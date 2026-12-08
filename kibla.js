@@ -14,7 +14,9 @@ function bearing(lat, lon) {
   return (deg(Math.atan2(Math.sin(dl) * Math.cos(la2), Math.cos(la1) * Math.sin(la2) - Math.sin(la1) * Math.cos(la2) * Math.cos(dl))) + 360) % 360;
 }
 const dir8 = b => ['veriut', 'verilindjes', 'lindjes', 'juglindjes', 'jugut', 'jugperëndimit', 'perëndimit', 'veriperëndimit'][Math.round(b / 45) % 8];
-let loc = store.get('loc', null) || { n: 'Shkup', lat: 41.9981, lon: 21.4254, def: 1 };
+let loc = store.get('loc', null) || { n: 'Ohër', lat: 41.117, lon: 20.8018, def: 1 };
+// Kulturë Islame Ohër (8 Dec): the compass letters in Macedonian
+if (window.HX.lang === 'mk') { const r = document.getElementById('qbRose'); if (r) ['С', 'И', 'Ј', 'З'].forEach((l, i) => { if (r.children[i]) r.children[i].textContent = l; }); }
 let qb = 0, heading = null;
 
 function render() {

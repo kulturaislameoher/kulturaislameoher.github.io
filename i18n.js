@@ -92,6 +92,13 @@ const D = {
   'Lejo «Alarmet dhe kujtesat», që njoftimi të vijë saktë kur hyn koha e namazit': 'Дозволете «Аларми и потсетници», за известувањето да дојде точно на време',
   // muajt dhe ditët
   'Sot': 'Денес', 'Sot:': 'Денес:',
+  // Numëruesi (8 Dec, Kulturë Islame Ohër)
+  'Numëruesi i dhikrit': 'Бројач за зикр', 'herë': 'пати', 'Shtyp': 'Притисни', 'për të numëruar': 'за броење', 'Pa kufi': 'Без граница', 'Zero sot': 'Избриши денес',
+  'Hiq një': 'Одземи еден', 'Zgjidh fjalën': 'Избери го зборот', 'Synimi': 'Цел',
+  'Zgjidh fjalën lart, pastaj shtyp butonin e madh sa herë që e thua. Numri ruhet në telefon.': 'Избери го зборот горе, па притисни го големото копче секој пат кога ќе го кажеш. Бројот се чува во телефонот.',
+  'Prek prapë "Zero sot" për t’i fshirë numrat e sotëm': 'Притисни уште еднаш „Избриши денес“ за да ги избришеш денешните броеви',
+  'Elhamdulilah': 'Елхамдулиллах', 'Subhanallah': 'Субханаллах', 'Allahu ekber': 'Аллаху екбер', 'La ilahe il-lallah': 'Ла илахе иллаллах',
+  'Estagfirullah': 'Естагфируллах', 'Subhanallahi ue bihamdihi': 'Субханаллахи ве бихамдихи', 'Salavat': 'Салават',
   'janar': 'јануари', 'shkurt': 'февруари', 'mars': 'март', 'prill': 'април', 'maj': 'мај', 'qershor': 'јуни', 'korrik': 'јули', 'gusht': 'август', 'shtator': 'септември', 'tetor': 'октомври', 'nëntor': 'ноември', 'dhjetor': 'декември',
   'Janar': 'Јануари', 'Shkurt': 'Февруари', 'Mars': 'Март', 'Prill': 'Април', 'Maj': 'Мај', 'Qershor': 'Јуни', 'Korrik': 'Јули', 'Gusht': 'Август', 'Shtator': 'Септември', 'Tetor': 'Октомври', 'Nëntor': 'Ноември', 'Dhjetor': 'Декември',
   'E diel': 'Недела', 'E hënë': 'Понеделник', 'E martë': 'Вторник', 'E mërkurë': 'Среда', 'E enjte': 'Четврток', 'E premte': 'Петок', 'E shtunë': 'Сабота',
