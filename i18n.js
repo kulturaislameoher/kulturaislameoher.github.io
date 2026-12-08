@@ -21,7 +21,7 @@ const D = {
   'Dersët që mbahen çdo javë në Kulturë Islame Ohër, me hoxhë Sabahudin Zeqirin.': 'Предавањата што се одржуваат секоја недела во Исламска култура Охрид, со хоџа Сабахудин Зеќири.',
   'Profili · Fakulteti i Hadithit, Medinë': 'Профил · Факултет за хадис, Медина', 'Ligjëratat e hoxhës sipas temave': 'Предавањата на хоџата по теми',
   'ligjërata': 'предавања', 'dersë në javë': 'предавања неделно', 'E kaltër (logoja)': 'Сина (логото)',
-  '© 2026 Kulturë Islame Ohër. All rights reserved.': '© 2026 Исламска култура Охрид. All rights reserved.',
+  '© 2026 Kulturë Islame Ohër. All rights reserved.': '© 2026 Исламска култура Охрид. Сите права се задржани.',
   'Kulturë Islame Ohër: kohët e namazit për Ohrin, Kur’ani, dhikri, lutjet dhe dersët javore. Falas dhe pa reklama.': 'Исламска култура Охрид: времиња за намаз за Охрид, Куранот, зикрот, довите и неделните предавања. Бесплатно и без реклами.',
   'Hapi 1 nga 2': 'Чекор 1 од 2', 'Hapi 2 nga 2': 'Чекор 2 од 2',
   // menyja
@@ -92,6 +92,7 @@ const D = {
   'Lejo «Alarmet dhe kujtesat», që njoftimi të vijë saktë kur hyn koha e namazit': 'Дозволете «Аларми и потсетници», за известувањето да дојде точно на време',
   // muajt dhe ditët
   'Sot': 'Денес', 'Sot:': 'Денес:',
+  '12 muajt · Ramazani 2027 · ditët e rëndësishme': '12 месеци · Рамазан 2027 · важни денови',
   // Cilësimet (8 Dec, Kulturë Islame Ohër)
   'Madhësia e tekstit': 'Големина на текстот', 'Për lutjet dhe dhikrin. Ekrani nuk zmadhohet me prekje.': 'За довите и зикрот. Екранот не се зголемува со допир.',
   'A−  Më i vogël': 'A−  Помал', 'A+  Më i madh': 'A+  Поголем', 'Normal': 'Нормално', 'Kështu del teksti': 'Вака изгледа текстот',
