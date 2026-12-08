@@ -597,7 +597,8 @@ function vFiltered() {
   // Bekir Halimi, Sadullah, Omer, Zekerija … (HOXORD), then all the others by date as before
   // user 5 Dec (later): "Të gjithë hoxhallarët" = ONE video of each hoxha (not all of Jusuf's to the end);
   // with a topic chosen the hoxhas take turns (1 of each, then the next of each …)
-  if (!vHx && !nq.length) {
+  // Kulturë Islame Ohër: one hoxha only -> all his lectures (not "one of each hoxha")
+  if (!vHx && !nq.length && V.groups.length > 1) {
     const by = {}; l.forEach(v => (by[v.g] = by[v.g] || []).push(v));
     const ks = Object.keys(by).sort((a, b) => ((HOXORD.indexOf(a) + 1 || 99) - (HOXORD.indexOf(b) + 1 || 99)) || ((G[b] || {}).c || 0) - ((G[a] || {}).c || 0));
     if (!vTp) return ks.map(k => by[k][0]);
@@ -733,7 +734,7 @@ function homeProfiles() {
   const keys = Object.keys(P).sort((a, b) => ((FIRST.indexOf(a) + 1 || 99) - (FIRST.indexOf(b) + 1 || 99)));
   el.innerHTML = keys.map(k => { const p = P[k], g = V.groups.find(x => x.k === k);
     return `<a class="pcard" href="#hoxha-${k}" style="--p1:${p.col[0]};--p2:${p.col[1]};--p3:${p.col[2]}"><span class="pc-hero"><span class="pc-pn l"></span><span class="pc-pn r"></span><span class="pc-pn m"></span><span class="pc-glow"></span>
-      <img loading="lazy" src="${esc(p.img)}" alt="Hoxhë ${esc(p.name)}"><span class="pc-tag torn">${esc(p.tag)}</span><span class="pc-title"><span class="t1 torn">${esc(p.t1)}</span><span class="t2">${esc(p.t2)}</span></span></span>
+      <img loading="lazy" decoding="async" src="${esc(String(p.img).replace(/^img\/profil\//, 'img/profil/md/'))}" alt="${LANG === 'mk' ? 'Хоџа' : 'Hoxhë'} ${esc(p.name)}"><span class="pc-tag torn">${esc(p.tag)}</span><span class="pc-title"><span class="t1 torn">${esc(p.t1)}</span><span class="t2">${esc(p.t2)}</span></span></span>
       <span class="pc-txt"><small>${LANG === 'mk' ? 'Хоџа' : 'Hoxhë'}</small><b>${esc(p.name)}</b><i>${esc(p.sub)}</i><em>${LANG === 'mk' ? 'Профил' : 'Profili'}${g && g.c ? ' · ' + g.c + (LANG === 'mk' ? ' видеа' : ' video') : ''} →</em></span></a>`; }).join('');
   $$('#homeProfiles .torn').forEach(torn);
 }
