@@ -338,7 +338,7 @@ if (window.ResizeObserver && !window.KO) new ResizeObserver(() => { clearTimeout
 function home() {
   const DY = ['E diel', 'E hënë', 'E martë', 'E mërkurë', 'E enjte', 'E premte', 'E shtunë'], MO = ['janar', 'shkurt', 'mars', 'prill', 'maj', 'qershor', 'korrik', 'gusht', 'shtator', 'tetor', 'nëntor', 'dhjetor'];
   $('#heroTime').textContent = `${phase.l} · ${DY[now.getDay()]}, ${now.getDate()} ${MO[now.getMonth()]}`;
-  const hd = $('#heroDhikr'); hd.querySelector('span').textContent = mode === 'm' ? 'Dhikri i mëngjesit' : 'Dhikri i mbrëmjes';
+  const hd = $('#heroDhikr'); hd.querySelector('span').textContent = mode === 'm' ? 'Dhikri i mëngjesit' : 'Dhikri i mbrëmjes'; hd.style.setProperty('--img', 'url(img/tiles/dhikr-' + (mode === 'm' ? 'm' : 'n') + '.webp?v=1)');
   hd.querySelector('svg').outerHTML = mode === 'm' ? ICON.sun : ICON.moon;
   const nHox = V.groups.filter(g => !['quran', 'dua', 'komplet', 'others'].includes(g.k)).length;
   $('#heroStats').innerHTML = `<span><b id="statDua">${nDua() || '—'}</b>lutje</span><span><b>${V.videos.length}</b>ligjërata</span>${(window.DERSET || []).length ? `<span><b>${window.DERSET.length}</b>dersë në javë</span>` : ''}`;
