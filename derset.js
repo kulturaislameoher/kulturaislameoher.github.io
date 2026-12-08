@@ -1,4 +1,4 @@
-/* Dersët javore · Неделни предавања (Kultura Islame Ohër). Të dhënat: data/derset.js (window.DERSET). */
+/* Dersët javore · Неделни предавања (Kulturë Islame Ohër). Të dhënat: data/derset.js (window.DERSET). */
 (() => {
 const { $, esc } = window.HX;
 const MK = (window.HX.lang || 'sq') === 'mk';
@@ -9,7 +9,7 @@ const L = MK ? {
 } : {
   days: ['', 'E hënë', 'E martë', 'E mërkurë', 'E enjte', 'E premte', 'E shtunë', 'E diel'],
   soon: 'Oraret e derseve do të vendosen së shpejti.', next: 'Dersi i radhës', today: 'Sot', tomorrow: 'Nesër',
-  where: 'Kultura Islame Ohër', all: 'Të gjitha dersët →', hox: 'Hoxhë Sabahudin Zeqiri', lect: 'Ligjëratat në YouTube'
+  where: 'Kulturë Islame Ohër', all: 'Të gjitha dersët →', hox: 'Hoxhë Sabahudin Zeqiri', lect: 'Ligjëratat në YouTube'
 };
 const list = () => (window.DERSET || []).slice().sort((a, b) => a.d - b.d || String(a.ora).localeCompare(String(b.ora)));
 const wd = () => { const d = new Date().getDay(); return d === 0 ? 7 : d; };   // 1 = e hënë … 7 = e diel

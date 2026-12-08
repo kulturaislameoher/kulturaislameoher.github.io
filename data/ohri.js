@@ -1,4 +1,4 @@
-/* Kultura Islame Ohër / Исламска култура Охрид.
+/* Kulturë Islame Ohër / Исламска култура Охрид.
    Nga të dhënat e përbashkëta (videot, profilet) mbahet vetëm hoxhë Sabahudin Zeqiri, ligjëruesi kryesor. */
 (() => {
   const K = 'sabahudin';
@@ -13,5 +13,5 @@
   window.HOXIMG = [K];
   window.HOXLOOK = {};
   window.QUOTES = [];
-  window.KO = { hoxha: K, name: 'Kultura Islame Ohër', nameMk: 'Исламска култура Охрид', city: 'oher' };
+  window.KO = { hoxha: K, name: 'Kulturë Islame Ohër', nameMk: 'Исламска култура Охрид', city: 'oher' };
 })();

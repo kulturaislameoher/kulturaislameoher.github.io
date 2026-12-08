@@ -1,4 +1,4 @@
-/* Kultura Islame Ohër / Исламска култура Охрид — app (baza: Hoxhallarët Tanë, versioni i fundit) */
+/* Kulturë Islame Ohër / Исламска култура Охрид — app (baza: Hoxhallarët Tanë, versioni i fundit) */
 (() => {
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
@@ -271,7 +271,7 @@ const ticon = k => { const [c1, c2] = TCOL[k] || ['#f3872e', '#92490c']; return 
 // the full 1100 px photos made weak phones decode ~130 MB of pictures for the Kreu wall
 const SM = u => String(u).replace(/^img\/(profil|hox)\//, 'img/$1/sm/');
 function heroFilm() {
-  if (window.KO) {   // Kultura Islame Ohër: one hoxha -> his photo on the paper, no moving film of many hoxhas
+  if (window.KO) {   // Kulturë Islame Ohër: one hoxha -> his photo on the paper, no moving film of many hoxhas
     const ph = $('#paperHox'); if (ph) ph.innerHTML = `<img class="p0" src="img/hox/${window.KO.hoxha}.webp?v=21" alt="">`;
     const wall = $('#heroWall'); if (wall) wall.innerHTML = '';
     return;

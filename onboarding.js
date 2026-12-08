@@ -20,8 +20,8 @@ const dots = () => `<div class="onb-dots">${[1, 4, 5].map(i => `<i class="${i ==
 function citiesOf(c) { return Object.entries(P.cities()).filter(([, x]) => (x.c || 'northmacedonia') === c).sort((a, b) => a[1].n.localeCompare(b[1].n, 'sq')); }
 function view() {
   let h = '';
-  if (step === 1) h = `<img class="onb-logo ko-onb" src="img/logo-full.png" alt="Kultura Islame Ohër"><h2>Mirësevini!</h2>
-    <p>Kultura Islame Ohër: kohët e namazit për Ohrin, Kur’ani, dhikri, lutjet dhe dersët javore. Falas dhe pa reklama.</p>
+  if (step === 1) h = `<img class="onb-logo ko-onb" src="img/logo-full.png" alt="Kulturë Islame Ohër"><h2>Mirësevini!</h2>
+    <p>Kulturë Islame Ohër: kohët e namazit për Ohrin, Kur’ani, dhikri, lutjet dhe dersët javore. Falas dhe pa reklama.</p>
     <div class="onb-lang" role="group" aria-label="Gjuha · Јазик">${[['sq', 'Shqip'], ['mk', 'Македонски']].map(([k, n]) => `<button class="onb-opt${(window.HX.lang || 'sq') === k ? ' on' : ''}" data-lang="${k}">${n}</button>`).join('')}</div>
     <p class="onb-small" style="margin-top:14px">Ngjyra e aplikacionit</p>${window.HX.palHTML ? window.HX.palHTML() : ''}
     <button class="btn btn-sun onb-next" data-go="4">Vazhdo</button>`;

@@ -10,17 +10,17 @@ window.HX.lang = LANG;
 window.HX.setLang = l => { store.set('lang', l); location.reload(); };
 
 const D = {
-  // Kultura Islame Ohër
-  "Kur'ani": 'Куранот', 'Dersi i radhës': 'Следно предавање', 'Numëruesi': 'Бројач', 'Kibla': 'Кибла', 'Kultura Islame Ohër, kreu': 'Исламска култура Охрид, почетна',
-  'Kultura Islame': 'Исламска култура', 'Ohër': 'Охрид', 'Kultura Islame Ohër': 'Исламска култура Охрид', 'Dersët': 'Предавања', 'Dersët javore': 'Неделни предавања',
-  'Dersët në Kultura Islame Ohër, çdo javë.': 'Предавањата во Исламска култура Охрид, секоја недела.', 'Të gjitha dersët →': 'Сите предавања →',
+  // Kulturë Islame Ohër
+  "Kur'ani": 'Куранот', 'Dersi i radhës': 'Следно предавање', 'Numëruesi': 'Бројач', 'Kibla': 'Кибла', 'Kulturë Islame Ohër, kreu': 'Исламска култура Охрид, почетна',
+  'Kulturë Islame': 'Исламска култура', 'Ohër': 'Охрид', 'Kulturë Islame Ohër': 'Исламска култура Охрид', 'Dersët': 'Предавања', 'Dersët javore': 'Неделни предавања',
+  'Dersët në Kulturë Islame Ohër, çdo javë.': 'Предавањата во Исламска култура Охрид, секоја недела.', 'Të gjitha dersët →': 'Сите предавања →',
   'Hoxha ynë': 'Нашиот хоџа', 'Ai që i mban dersët dhe ligjëratat.': 'Тој што ги држи предавањата.', 'Ligjëratat sipas temave': 'Предавања по теми',
   'Ligjëratat e hoxhë Sabahudin Zeqirit, sipas temës.': 'Предавањата на хоџа Сабахудин Зеќири, по тема.', 'Hoxhë Sabahudin Zeqiri': 'Хоџа Сабахудин Зеќири',
-  'Dersët që mbahen çdo javë në Kultura Islame Ohër, me hoxhë Sabahudin Zeqirin.': 'Предавањата што се одржуваат секоја недела во Исламска култура Охрид, со хоџа Сабахудин Зеќири.',
+  'Dersët që mbahen çdo javë në Kulturë Islame Ohër, me hoxhë Sabahudin Zeqirin.': 'Предавањата што се одржуваат секоја недела во Исламска култура Охрид, со хоџа Сабахудин Зеќири.',
   'Profili · Fakulteti i Hadithit, Medinë': 'Профил · Факултет за хадис, Медина', 'Ligjëratat e hoxhës sipas temave': 'Предавањата на хоџата по теми',
   'ligjërata': 'предавања', 'dersë në javë': 'предавања неделно', 'E kaltër (logoja)': 'Сина (логото)',
-  '© 2026 Kultura Islame Ohër. All rights reserved.': '© 2026 Исламска култура Охрид. All rights reserved.',
-  'Kultura Islame Ohër: kohët e namazit për Ohrin, Kur’ani, dhikri, lutjet dhe dersët javore. Falas dhe pa reklama.': 'Исламска култура Охрид: времиња за намаз за Охрид, Куранот, зикрот, довите и неделните предавања. Бесплатно и без реклами.',
+  '© 2026 Kulturë Islame Ohër. All rights reserved.': '© 2026 Исламска култура Охрид. All rights reserved.',
+  'Kulturë Islame Ohër: kohët e namazit për Ohrin, Kur’ani, dhikri, lutjet dhe dersët javore. Falas dhe pa reklama.': 'Исламска култура Охрид: времиња за намаз за Охрид, Куранот, зикрот, довите и неделните предавања. Бесплатно и без реклами.',
   'Hapi 1 nga 2': 'Чекор 1 од 2', 'Hapi 2 nga 2': 'Чекор 2 од 2',
   // menyja
   'Kalendari islam': 'Исламски календар', 'Kalendari hixhri': 'Хиџретски календар', 'Ramazani': 'Рамазан', 'Ditët që vijnë': 'Наредни важни денови',
@@ -28,7 +28,7 @@ const D = {
   'Dhikri i mëngjesit dhe i mbrëmjes': 'Утрински и вечерен зикр', 'Të premten në ora 09:00': 'Петок во 09:00', 'Të enjten, 20 minuta pas Akshamit': 'Четврток, 20 минути по Акшам',
   'Kreu': 'Почетна', 'Kreu.': 'Почетна.', 'Namazi': 'Намаз', 'Hadithe': 'Хадиси', "Kur'an": 'Куран', 'Kur’an': 'Куран', 'Dhikri': 'Зикр', 'Video': 'Видео',
   'Kibla': 'Кибла', 'Thënie': 'Изреки', 'Numëruesi': 'Бројач', 'Foto': 'Слика', 'Ligjërata': 'Предавања', 'Ligjëratat': 'Предавања', 'Lutjet': 'Дови',
-  'Cilësimet': 'Поставки', 'Kërko': 'Барај', 'Menyja': 'Мени', 'Mbyll': 'Затвори', 'Kryesore': 'Главно', 'Pamja': 'Изглед', 'Kultura Islame Ohër, kreu': 'Исламска култура Охрид, почетна',
+  'Cilësimet': 'Поставки', 'Kërko': 'Барај', 'Menyja': 'Мени', 'Mbyll': 'Затвори', 'Kryesore': 'Главно', 'Pamja': 'Изглед', 'Kulturë Islame Ohër, kreu': 'Исламска култура Охрид, почетна',
   'Dhikri i mëngjesit': 'Утрински зикр', 'Dhikri i mbrëmjes': 'Вечерен зикр', 'Mëngjes': 'Утро', 'Mbrëmje': 'Вечер', 'Natë': 'Ноќ', 'Agim': 'Зора', 'Mesditë': 'Пладне', 'Pasdite': 'Попладне',
   'hadithe': 'хадиси', 'lutje': 'дови', 'video': 'видеа', 'hoxhallarë': 'хоџи',
   'Falas për të gjithë. Pa reklama, pa muzikë.': 'Бесплатно за сите. Без реклами, без музика.', 'Privatësia': 'Приватност',
@@ -119,7 +119,7 @@ Object.assign(D, {
   'Pendimi dhe falja': 'Покајание и простување', 'Mëshira e Allahut': 'Милоста на Аллах', 'Durimi': 'Трпеливост', 'Lutja': 'Дова', 'Shpërblimi': 'Награда',
   'Mbështetja tek Allahu': 'Потпирање на Аллах', 'Lehtësia': 'Олеснување', 'Xheneti': 'Џенет', 'Vëllazëria': 'Братство', 'Zemra': 'Срцето', 'Shpresa': 'Надеж',
   'Morali': 'Морал', 'Përmendja e Allahut': 'Спомнување на Аллах', 'Udhëzimi': 'Упатство', 'Kur’ani dhe dija': 'Куранот и знаењето', 'Këshilla': 'Совети',
-  'Kultura Islame Ohër · falas, pa reklama. Kohët e namazit: ezani.app. Kur’ani: përkthimi i Hasan Efendi Nahit; maqedonisht: «Превод на значењето на благородниот Куран».':
+  'Kulturë Islame Ohër · falas, pa reklama. Kohët e namazit: ezani.app. Kur’ani: përkthimi i Hasan Efendi Nahit; maqedonisht: «Превод на значењето на благородниот Куран».':
     'Исламска култура Охрид · бесплатно, без реклами. Времиња за намаз: ezani.app. Куранот на македонски: Превод на значењето на благородниот Куран (2024).',
 });
 // dhikri dhe lutjet (8 Dhjetor 2026)

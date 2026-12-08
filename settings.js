@@ -32,7 +32,7 @@ function open() {
         <button data-t="light" aria-pressed="${th === 'light'}">E çelët</button>
         <button data-t="auto" aria-pressed="${th === 'auto'}">Si telefoni</button></div></section>
     <section class="setsec"><h4>Rreth aplikacionit</h4>
-      <p>Kultura Islame Ohër · falas, pa reklama. Kohët e namazit: ezani.app. Kur’ani: përkthimi i Hasan Efendi Nahit; maqedonisht: «Превод на значењето на благородниот Куран».</p>
+      <p>Kulturë Islame Ohër · falas, pa reklama. Kohët e namazit: ezani.app. Kur’ani: përkthimi i Hasan Efendi Nahit; maqedonisht: «Превод на значењето на благородниот Куран».</p>
       <p><a href="privatesia.html">Privatësia</a> · <button class="setlink" id="setOnb">Shiko hapat e parë</button></p></section>
   </div>`;
   m.hidden = false;

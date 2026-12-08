@@ -29,7 +29,7 @@ const km = (a, b, c, d) => { const r = Math.PI / 180, x = (d - b) * r * Math.cos
 function nearestCity(lat, lon) { let best = null, bd = 1e9; for (const [k, c] of Object.entries(IDX)) { const d = km(lat, lon, c.lat, c.lon); if (d < bd) { bd = d; best = k; } } return best; }
 function defaultCity() {
   const l = store.get('loc', null); if (l && l.lat) return nearestCity(l.lat, l.lon);
-  return IDX.oher ? 'oher' : Object.keys(IDX)[0];   // Kultura Islame Ohër: Ohri
+  return IDX.oher ? 'oher' : Object.keys(IDX)[0];   // Kulturë Islame Ohër: Ohri
 }
 function loadCity(k) {
   if (window.TK && window.TK[k]) return Promise.resolve(window.TK[k]);
@@ -136,7 +136,7 @@ async function d16Pool() {
       out.push({ t: `«${t}»`, r: `${sq} ${vs.length > 1 ? vs[0] + '–' + vs[vs.length - 1] : vs[0]}`, hash: `mushaf-${(QM.find(x => x.n === n) || {}).p || 1}`, ay: 1 });
     } catch (e) {}
   }
-  // Kultura Islame Ohër: no hadiths in this app (user 8 Dec) -> only ayat
+  // Kulturë Islame Ohër: no hadiths in this app (user 8 Dec) -> only ayat
   // ayah, hadith, ayah, hadith … so two days in a row are never the same kind
   const ay = out.filter(x => x.ay), ha = out.filter(x => !x.ay), mix = [];
   for (let i = 0; i < Math.max(ay.length, ha.length); i++) { if (ay[i]) mix.push(ay[i]); if (ha[i]) mix.push(ha[i]); }
