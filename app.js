@@ -709,19 +709,19 @@ function hoxhaPage(k) {
   const sec = s => `<div class="pf-sec"><h2>${esc(s.h)}</h2>${(s.p || []).map(t => `<p>${esc(t)}</p>`).join('')}${s.ul ? `<ul>${s.ul.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}${(s.p2 || []).map(t => `<p>${esc(t)}</p>`).join('')}</div>`;
   el.innerHTML = `<div class="pf" style="--p1:${c1};--p2:${c2};--p3:${c3}">
     <div class="pf-hero"><div class="pf-pn l"></div><div class="pf-pn r"></div><div class="pf-pn m"></div><div class="pf-glow"></div><div class="pf-sweep"></div>
-      <img class="pf-person" src="${esc(P.img)}" alt="Hoxhë ${esc(P.name)}">
+      <img class="pf-person" src="${esc(P.img)}" alt="${LANG === 'mk' ? 'Хоџа' : 'Hoxhë'} ${esc(P.name)}">
       <div class="pf-tag torn">${esc(P.tag)}</div>
       <div class="pf-title"><span class="t1 torn">${esc(P.t1)}</span><span class="t2">${esc(P.t2)}</span></div><div class="pf-grain"></div></div>
     <div class="wrap pf-body">
-      <a class="pf-back" href="#kreu">← Kreu</a>
-      <div class="pf-who"><small>Hoxhë</small><h1>${esc(P.name)}</h1><p>${esc(P.sub)}</p></div>
+      <a class="pf-back" href="#kreu">← ${LANG === 'mk' ? 'Почетна' : 'Kreu'}</a>
+      <div class="pf-who"><small>${LANG === 'mk' ? 'Хоџа' : 'Hoxhë'}</small><h1>${esc(P.name)}</h1><p>${esc(P.sub)}</p></div>
       <div class="pf-acts">
-        ${n ? `<a class="btn btn-sun" href="#video-hx-${k}">${PLAY}Ligjëratat <em>${n}</em></a>` : ''}
-        ${g && g.pl ? `<a class="btn btn-line" href="https://www.youtube.com/playlist?list=${encodeURIComponent(g.pl)}" target="_blank" rel="noopener">${ICON.yt}Në YouTube ↗</a>` : ''}
+        ${n ? `<a class="btn btn-sun" href="#video-hx-${k}">${PLAY}${LANG === 'mk' ? 'Предавања' : 'Ligjëratat'} <em>${n}</em></a>` : ''}
+        ${g && g.pl ? `<a class="btn btn-line" href="https://www.youtube.com/playlist?list=${encodeURIComponent(g.pl)}" target="_blank" rel="noopener">${ICON.yt}${LANG === 'mk' ? 'На YouTube' : 'Në YouTube'} ↗</a>` : ''}
       </div>
       <div class="pf-facts">${P.facts.map(([a, b]) => `<div class="pf-fact"><small>${esc(a)}</small><b>${esc(b)}</b></div>`).join('')}</div>
       ${P.sec.map(sec).join('')}
-      ${n ? `<a class="btn btn-sun pf-all" href="#video-hx-${k}">${PLAY}Shiko të gjitha ligjëratat (${n})</a>` : ''}
+      ${n ? `<a class="btn btn-sun pf-all" href="#video-hx-${k}">${PLAY}${LANG === 'mk' ? 'Погледни ги сите предавања' : 'Shiko të gjitha ligjëratat'} (${n})</a>` : ''}
     </div></div>`;
   $$('#hoxhaPage .torn').forEach(torn);
 }
@@ -734,7 +734,7 @@ function homeProfiles() {
   el.innerHTML = keys.map(k => { const p = P[k], g = V.groups.find(x => x.k === k);
     return `<a class="pcard" href="#hoxha-${k}" style="--p1:${p.col[0]};--p2:${p.col[1]};--p3:${p.col[2]}"><span class="pc-hero"><span class="pc-pn l"></span><span class="pc-pn r"></span><span class="pc-pn m"></span><span class="pc-glow"></span>
       <img loading="lazy" src="${esc(p.img)}" alt="Hoxhë ${esc(p.name)}"><span class="pc-tag torn">${esc(p.tag)}</span><span class="pc-title"><span class="t1 torn">${esc(p.t1)}</span><span class="t2">${esc(p.t2)}</span></span></span>
-      <span class="pc-txt"><small>Hoxhë</small><b>${esc(p.name)}</b><i>${esc(p.sub)}</i><em>Profili${g && g.c ? ' · ' + g.c + ' video' : ''} →</em></span></a>`; }).join('');
+      <span class="pc-txt"><small>${LANG === 'mk' ? 'Хоџа' : 'Hoxhë'}</small><b>${esc(p.name)}</b><i>${esc(p.sub)}</i><em>${LANG === 'mk' ? 'Профил' : 'Profili'}${g && g.c ? ' · ' + g.c + (LANG === 'mk' ? ' видеа' : ' video') : ''} →</em></span></a>`; }).join('');
   $$('#homeProfiles .torn').forEach(torn);
 }
 
