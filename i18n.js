@@ -25,7 +25,7 @@ const D = {
   'Kulturë Islame Ohër: kohët e namazit për Ohrin, Kur’ani, dhikri, lutjet dhe dersët javore. Falas dhe pa reklama.': 'Исламска култура Охрид: времиња за намаз за Охрид, Куранот, зикрот, довите и неделните предавања. Бесплатно и без реклами.',
   'Hapi 1 nga 2': 'Чекор 1 од 2', 'Hapi 2 nga 2': 'Чекор 2 од 2',
   // menyja
-  'Kalendari islam': 'Исламски календар', 'Kalendari hixhri': 'Хиџретски календар', 'Ramazani': 'Рамазан', 'Ditët që vijnë': 'Наредни важни денови',
+  'Kalendari islam': 'Исламски календар', 'Kalendari hixhri': 'Хиџретски календар', 'Ramazani': 'Рамазан', 'Ditët që vijnë': 'Наредни важни денови', '12 muajt e vitit': '12-те месеци од годината', 'rrëshqit anash →': 'лизгај настрана →', 'Fillimi i muajve varet nga shikimi i hënës: kur BFI e shpall ndryshe, data mund të lëvizë një ditë.': 'Почетокот на месеците зависи од гледањето на месечината: кога ИВЗ ќе објави поинаку, датумот може да се помести за еден ден.',
   'Kujtesë për dhikër në ora 16:00': 'Потсетник за зикр во 16:00', 'Salavat natën e xhuma': 'Салават ноќта на џума', 'Sureja El-Kehf ditën e xhuma': 'Сурата Ел-Кехф на џума',
   'Dhikri i mëngjesit dhe i mbrëmjes': 'Утрински и вечерен зикр', 'Të premten në ora 09:00': 'Петок во 09:00', 'Të enjten, 20 minuta pas Akshamit': 'Четврток, 20 минути по Акшам',
   'Kreu': 'Почетна', 'Kreu.': 'Почетна.', 'Namazi': 'Намаз', 'Hadithe': 'Хадиси', "Kur'an": 'Куран', 'Kur’an': 'Куран', 'Dhikri': 'Зикр', 'Video': 'Видео',
