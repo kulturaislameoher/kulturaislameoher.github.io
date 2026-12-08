@@ -592,7 +592,7 @@ let vTp = '', vHx = '', vQ = '', vShown = 36;
 const fmt = s => { s = +s || 0; const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = String(s % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
 function vFiltered() {
   const nq = norm(vQ.trim()).split(/\s+/).filter(Boolean);
-  const l = V.videos.filter((v, i) => (!vTp || v.tp.includes(vTp)) && (!vHx || v.g === vHx) && nq.every(w => vIdx[i].includes(w)));
+  const l = V.videos.filter((v, i) => (!vTp || v.tp.includes(vTp)) && (!vHx || v.g === vHx || (v.gx && v.gx.includes(vHx))) && nq.every(w => vIdx[i].includes(w)));
   // user 5 Dec: with "Të gjithë hoxhallarët" the first videos are the newest one of each hoxha in the order
   // Bekir Halimi, Sadullah, Omer, Zekerija … (HOXORD), then all the others by date as before
   // user 5 Dec (later): "Të gjithë hoxhallarët" = ONE video of each hoxha (not all of Jusuf's to the end);
@@ -731,12 +731,21 @@ function hoxhaPage(k) {
 function homeProfiles() {
   const el = $('#homeProfiles'), P = window.PROFILES || {}; if (!el) return;
   const FIRST = window.HOXORD;
-  const keys = Object.keys(P).sort((a, b) => ((FIRST.indexOf(a) + 1 || 99) - (FIRST.indexOf(b) + 1 || 99)));
-  el.innerHTML = keys.map(k => { const p = P[k], g = V.groups.find(x => x.k === k);
+  // Ohrid (user 8 Dec): "Hoxha ynë" = hoxhë Sabahudin; the guests get their own section "Mysafirët tanë"
+  const KG = window.KO ? (KO.guests || []).filter(k => P[k]) : [];
+  const keys = Object.keys(P).filter(k => !KG.includes(k)).sort((a, b) => ((FIRST.indexOf(a) + 1 || 99) - (FIRST.indexOf(b) + 1 || 99)));
+  el.innerHTML = pcardsHtml(keys);
+  const ge = $('#homeGuests'), gt = $('#homeGuestsTxt');
+  if (ge) ge.innerHTML = pcardsHtml(KG);
+  if (gt) gt.textContent = KG.map(k => (LANG === 'mk' ? 'Шејх ' : 'Shejh ') + P[k].name).join(', ') + '.';
+  $$('#homeProfiles .torn, #homeGuests .torn').forEach(torn);
+}
+function pcardsHtml(keys) {
+  const P = window.PROFILES || {};
+  return keys.map(k => { const p = P[k], g = V.groups.find(x => x.k === k);
     return `<a class="pcard" href="#hoxha-${k}" style="--p1:${p.col[0]};--p2:${p.col[1]};--p3:${p.col[2]}"><span class="pc-hero"><span class="pc-pn l"></span><span class="pc-pn r"></span><span class="pc-pn m"></span><span class="pc-glow"></span>
       <img loading="lazy" decoding="async" src="${esc(String(p.img).replace(/^img\/profil\//, 'img/profil/md/'))}" alt="${LANG === 'mk' ? 'Хоџа' : 'Hoxhë'} ${esc(p.name)}"><span class="pc-tag torn">${esc(p.tag)}</span><span class="pc-title"><span class="t1 torn">${esc(p.t1)}</span><span class="t2">${esc(p.t2)}</span></span></span>
-      <span class="pc-txt"><small>${LANG === 'mk' ? 'Хоџа' : 'Hoxhë'}</small><b>${esc(p.name)}</b><i>${esc(p.sub)}</i><em>${LANG === 'mk' ? 'Профил' : 'Profili'}${g && g.c ? ' · ' + g.c + (LANG === 'mk' ? ' видеа' : ' video') : ''} →</em></span></a>`; }).join('');
-  $$('#homeProfiles .torn').forEach(torn);
+      <span class="pc-txt"><small>${LANG === 'mk' ? 'Хоџа' : 'Hoxhë'}</small><b>${esc(p.name)}</b><i>${esc(p.sub)}</i><em>${LANG === 'mk' ? 'Профил' : 'Profili'}${g && g.c ? ' · ' + g.c + (LANG === 'mk' ? (g.c === 1 ? ' видео' : ' видеа') : ' video') : ''} →</em></span></a>`; }).join('');
 }
 
 /* ---------- Hoxhallarët: ONE carousel (1 Dec 2026, user rules 6+7). Cover-flow that rolls by itself; the hoxha in the middle

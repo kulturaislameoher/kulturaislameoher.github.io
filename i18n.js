@@ -16,7 +16,7 @@ const D = {
   "Kur'ani": 'Куранот', 'Dersi i radhës': 'Следно предавање', 'Numëruesi': 'Бројач', 'Kibla': 'Кибла', 'Kulturë Islame Ohër, kreu': 'Исламска култура Охрид, почетна',
   'Kulturë Islame': 'Исламска култура', 'Ohër': 'Охрид', 'Kulturë Islame Ohër': 'Исламска култура Охрид', 'Dersët': 'Предавања', 'Dersët javore': 'Неделни предавања',
   'Dersët në Kulturë Islame Ohër, çdo javë.': 'Предавањата во Исламска култура Охрид, секоја недела.', 'Të gjitha dersët →': 'Сите предавања →',
-  'Hoxha ynë': 'Нашиот хоџа', 'Ai që i mban dersët dhe ligjëratat.': 'Тој што ги држи предавањата.', 'Ligjëratat sipas temave': 'Предавања по теми',
+  'Hoxha ynë': 'Нашиот хоџа', 'Mysafirët tanë': 'Нашите гости', 'Ndër mysafirët e qendrës sonë kanë qenë:': 'Меѓу гостите на нашиот центар беа:', 'Ai që i mban dersët dhe ligjëratat.': 'Тој што ги држи предавањата.', 'Ligjëratat sipas temave': 'Предавања по теми',
   'Ligjëratat e hoxhë Sabahudin Zeqirit, sipas temës.': 'Предавањата на хоџа Сабахудин Зеќири, по тема.', 'Hoxhë Sabahudin Zeqiri': 'Хоџа Сабахудин Зеќири',
   'Dersët që mbahen çdo javë në Kulturë Islame Ohër, me hoxhë Sabahudin Zeqirin.': 'Предавањата што се одржуваат секоја недела во Исламска култура Охрид, со хоџа Сабахудин Зеќири.',
   'Profili · Fakulteti i Hadithit, Medinë': 'Профил · Факултет за хадис, Медина', 'Ligjëratat e hoxhës sipas temave': 'Предавањата на хоџата по теми',
