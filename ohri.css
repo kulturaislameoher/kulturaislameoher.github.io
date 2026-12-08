@@ -44,10 +44,10 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .ko-hero{position:relative;overflow:hidden;padding:18px 0 26px;color:#fff;
   background:radial-gradient(80% 60% at 50% 12%,#86c0c6 0%,transparent 70%),linear-gradient(180deg,#6aa9b0 0%,#4f8f97 55%,#2c6872 100%)}
 /* user 8 Dec: Kreu background = the user's Kaaba photo, cleaned + graded (tools/kreu_bg/make_bg.py); soft navy veil so the text reads */
-.ko-hero{background:linear-gradient(180deg,rgba(9,28,44,.62) 0%,rgba(9,28,44,.22) 26%,rgba(9,28,44,.30) 52%,rgba(9,28,44,.70) 80%,#0b2336 100%),
-  url(img/kreu-bg.webp?v=1) center 42%/cover no-repeat,#3a3326}
-@media (max-width:700px){.ko-hero{background:linear-gradient(180deg,rgba(9,28,44,.62) 0%,rgba(9,28,44,.20) 24%,rgba(9,28,44,.34) 50%,rgba(9,28,44,.74) 78%,#0b2336 100%),
-  url(img/kreu-bg-m.webp?v=2) center 40%/cover no-repeat,#3a3326}}
+.ko-hero{background:linear-gradient(180deg,rgba(9,24,38,.72) 0%,rgba(9,24,38,.48) 30%,rgba(9,24,38,.46) 55%,rgba(9,24,38,.78) 82%,#0b2336 100%),
+  url(img/kreu-bg.webp?v=2) center 100%/cover no-repeat,#2a241b}
+@media (max-width:700px){.ko-hero{background:linear-gradient(180deg,rgba(9,24,38,.72) 0%,rgba(9,24,38,.46) 30%,rgba(9,24,38,.44) 58%,rgba(9,24,38,.74) 84%,#0b2336 100%),
+  url(img/kreu-bg-m.webp?v=3) center 100%/cover no-repeat,#2a241b}}
 .ko-hero .ko-mark img{filter:drop-shadow(0 0 22px rgba(255,236,200,.55)) drop-shadow(0 8px 18px rgba(0,0,0,.3))}
 .ko-hero .ko-mark small{color:#fff;opacity:.85;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 .ko-hero .ko-mark h1{text-shadow:0 2px 18px rgba(0,0,0,.45)}
@@ -163,7 +163,7 @@ html.lite .ko-times .hnext{backdrop-filter:none;-webkit-backdrop-filter:none;bac
 /* hijri date on Kreu: only the date, small */
 .ko-kl .kl-eic,.ko-kl .mcta-go,.ko-kl .kl-er{display:none}
 .ko-kl .kl-et{display:grid;justify-items:end;gap:2px}
-.ko-kl .kl-et small{font:700 10px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:#0d2a40;opacity:.7}
+.ko-kl .kl-et small{font:700 10px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:#fff;opacity:.72}
 .ko-kl .kl-et b{font:700 13px/1.2 var(--body);color:#fff}
 
 .ko-times .hcard .hc-n,.ko-times .hcard .hc-t{color:#0d2a40!important}
