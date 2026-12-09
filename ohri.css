@@ -121,6 +121,12 @@ html.lite .ko-times .hnext{backdrop-filter:none;-webkit-backdrop-filter:none;bac
 /* namazi: the paper becomes a clean rounded card */
 .tkpaper{border-radius:28px!important;background:var(--ko-card)!important;color:var(--fg)!important;border:1px solid var(--line2);box-shadow:var(--ko-shadow)!important}
 .tkpaper .tknote{color:var(--muted)!important}
+.tkpaper .tkday,.tkpaper .tkcount span{color:var(--muted)!important}
+.tkpaper .tkcount b{color:var(--fg)!important}
+.tkpaper .tkarc .atrack,.tkpaper .tkarc .ahor{stroke:var(--faint)!important}
+.tkpaper .tktile.minor{box-shadow:inset 0 0 0 1px var(--line2)!important}
+.tkpaper .tktile.minor .tkn{color:var(--muted)!important}
+.tkpaper .tktile.minor .tkt{color:var(--fg)!important}
 
 /* dhikri: lake instead of the blue wall, rounded card instead of the pinned paper */
 #v-dhikri .dwall,#v-dhikri.eve .dwall{background:radial-gradient(110% 80% at 50% 0%,#2f7680,transparent 70%),linear-gradient(180deg,#0d2a40,#123a52 60%,#1d5866)!important}

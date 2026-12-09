@@ -37,7 +37,7 @@ const D = {
   // namazi
   'Kohët e namazit': 'Времиња за намаз', 'Imsaku': 'Имсак', 'Sabahu': 'Сабах', 'Lindja': 'Изгрејсонце', 'Lindja e diellit': 'Изгрејсонце', 'Dreka': 'Пладне',
   'Ikindia': 'Икиндија', 'Akshami': 'Акшам', 'Jacia': 'Јација', 'Xhumaja': 'Џума',
-  'Të gjitha →': 'Сите →', 'Të gjitha': 'Сите', 'Lokacioni im': 'Мојата локација', 'Gjej lokacionin tim': 'Најди ја мојата локација', 'Qyteti': 'Град',
+  'Të gjitha →': 'Сите →', 'Të gjitha': 'Сите', 'Të gjitha lutjet': 'Сите дови', 'Gjumi · shtëpia · ushqimi · udhëtimi · frika': 'Сон · дом · храна · патување · страв', 'Burimi: tabelat e ezani.app për çdo qytet. Sabahu: Maqedoni 30 min para lindjes së diellit; Shqipëri dhe Kosovë 30 min pas Imsakut.': 'Извор: табелите на ezani.app за секој град. Сабах: Македонија 30 мин. пред изгрејсонце; Албанија и Косово 30 мин. по имсак.', 'Lokacioni im': 'Мојата локација', 'Gjej lokacionin tim': 'Најди ја мојата локација', 'Qyteti': 'Град',
   'Dita e kaluar': 'Претходен ден', 'Dita tjetër': 'Следен ден', 'Kthehu te sot': 'Назад на денес', 'Tani': 'Сега', 'Koha': 'Време',
   'Maqedonia e Veriut': 'Северна Македонија', 'Shqipëria': 'Албанија', 'Kosova': 'Косово', 'Maqedonia e Veriut · 2026–2027': 'Северна Македонија · 2026–2027',
   'Më njofto kur hyn koha e namazit': 'Извести ме кога ќе влезе времето за намаз', 'Pa zë, pa vibrim': 'Без звук, без вибрација', 'Me zë dhe vibrim': 'Со звук и вибрација',
