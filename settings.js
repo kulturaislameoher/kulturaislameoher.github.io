@@ -19,8 +19,9 @@ function open() {
       ${window.HX_APP ? '' : '<p>Njoftimet punojnë në aplikacion (iPhone dhe Android).</p>'}
       <div class="setseg" role="group">
         <button data-n="silent" aria-pressed="${ntf.on && !ntf.vib}">Pa zë</button>
-        <button data-n="vib" aria-pressed="${ntf.on && ntf.vib}">Me zë e vibrim</button>
+        <button data-n="vib" aria-pressed="${ntf.on && ntf.vib}">Me ezan e vibrim</button>
         <button data-n="off" aria-pressed="${!ntf.on}">Fikur</button></div>
+      <div class="ezprev"><button class="btn btn-sun ezTryBtn" id="setEz" type="button">▶ Dëgjo ezanin</button></div>
       <div class="setnx">${(window.HX.NX || []).map(([k, b, sm]) => `<label class="ntfrow ntfsm"><span><b>${b}</b><small>${sm}</small></span><input type="checkbox" data-nx="${k}" ${ntf[k] !== false ? 'checked' : ''}><i></i></label>`).join('')}</div></section>
     <section class="setsec"><h4>Ngjyra e aplikacionit</h4>${window.HX.palHTML ? window.HX.palHTML() : ''}</section>
     <section class="setsec"><h4>Madhësia e tekstit</h4><p>Për lutjet dhe dhikrin. Ekrani nuk zmadhohet me prekje.</p>
@@ -45,8 +46,10 @@ function open() {
   m.querySelectorAll('[data-n]').forEach(b => b.onclick = () => {
     const v = b.dataset.n; P && P.setNotif(v !== 'off', v === 'vib');
     m.querySelectorAll('[data-n]').forEach(x => x.setAttribute('aria-pressed', x === b));
-    toast(v === 'off' ? 'Njoftimet u fikën' : v === 'vib' ? 'Njoftime me zë dhe vibrim' : 'Njoftime pa zë dhe pa vibrim');
+    toast(v === 'off' ? 'Njoftimet u fikën' : v === 'vib' ? 'Njoftime me ezan dhe vibrim' : 'Njoftime pa zë dhe pa vibrim');
   });
+  $('#setEz').onclick = () => { window.HX.ezToggle && window.HX.ezToggle(); };
+  window.HX.ezSync && window.HX.ezSync();
   m.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { if (b.dataset.lang !== (window.HX.lang || 'sq')) window.HX.setLang(b.dataset.lang); });
   m.querySelectorAll('[data-nx]').forEach(c => c.onchange = () => { P && P.setNx && P.setNx(c.dataset.nx, c.checked); toast(c.checked ? 'Kujtesa u ndez' : 'Kujtesa u fik'); });
   m.querySelectorAll('[data-t]').forEach(b => b.onclick = () => {

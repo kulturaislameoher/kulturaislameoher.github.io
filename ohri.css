@@ -214,3 +214,20 @@ html.lite .ko-times .hnext{backdrop-filter:none;-webkit-backdrop-filter:none;bac
 
 /* language badge on lecture cards (user 8 Dec: lectures in Albanian and Macedonian) */
 .v .th .vlang{position:absolute;top:8px;left:8px;z-index:2;padding:4px 8px;border-radius:8px;background:rgba(10,26,43,.82);color:#fff;font:800 11px/1 var(--body);letter-spacing:.06em}
+
+/* ===== Kreu 12 Dec 2026 (user: "njëjtë si te Hoxhallarët"): the same sections with a banner, in the Liqeni colours (navy + lake), not the orange/brown of Hoxhallarët ===== */
+#v-kreu .ko-sec.hk{margin-top:44px}
+#v-kreu>.wrap>.ko-sec:not(.hk){content-visibility:auto;contain-intrinsic-size:auto 420px}
+.bn{background-color:#dcecee;background-image:radial-gradient(rgba(13,42,64,.07) 1px,transparent 1.2px);box-shadow:var(--ko-shadow)}
+.bn .w{font-family:var(--display);font-weight:800}
+.bn .k em{color:#9fe3e8}
+.bn .s{color:#0d2a40;font-family:var(--body);font-weight:600}
+.hk-c,.hk-ay summary{background:#10304a;border-color:rgba(160,210,215,.16);font-family:var(--body)}
+.hk-c b,.hk-c .l,.hk-ay .t{font-family:var(--display)}
+.hk-c.now{background:linear-gradient(150deg,#2f7f88,#1d5c6a)}
+.hk-c .ic,.hk-ay .ic{background:#3f8f97}.hk-c.now .ic{background:#fff;color:#2f7f88}
+.hk-ay .go{color:#9fe3e8}
+.note .nt b{color:#2f7f88}.note::before{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.7),#3f8f97 45%,rgba(0,0,0,.5))}
+.note{font-family:var(--body)}
+.hk-ra .act{background:#10304a!important;font-family:var(--body)!important}.hk-ra .act svg{color:#9fe3e8}
+.hk-more a{font-family:var(--body);color:var(--sun)}

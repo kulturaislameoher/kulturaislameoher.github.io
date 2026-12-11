@@ -236,7 +236,7 @@ function listView({ items, card, listEl, filterEl, searchEl, key }) {
     const nq = norm(q.trim());
     // user 2 Dec (stutter): draw 16 cards first, the next 16 when the reader gets near the end, not all 202 at once
     const all = []; items.forEach((x, i) => { if ((!tp || x.tp === tp) && (!nq || nq.split(/\s+/).every(w => idx[i].includes(w)))) all.push(i); });
-    let shown = 0; const more = () => { const part = all.slice(shown, shown + 16).map(i => card(items[i], i)).join(''); shown += 16;
+    let shown = 0; const more = () => { const n = shown ? 16 : 8; const part = all.slice(shown, shown + n).map(i => card(items[i], i)).join(''); shown += n;
       const sen = listEl.querySelector('.lv-more'); if (sen) sen.remove(); listEl.insertAdjacentHTML('beforeend', part + (shown < all.length ? '<i class="lv-more"></i>' : ''));
       const ns = listEl.querySelector('.lv-more'); if (ns && window.IntersectionObserver) { const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); more(); } }, { rootMargin: '900px' }); io.observe(ns); } };
     listEl.innerHTML = all.length ? '' : '<p class="empty">Nuk u gjet asgjë. Provo një fjalë tjetër.</p>'; if (all.length) more();
@@ -300,7 +300,8 @@ function heroFilm() {
   const wall = $('#heroWall');
   wall.innerHTML = '<div class="hw-row"><div class="hw-track hw-ph"><span class="hf"></span></div></div>'.repeat(5) + '<div class="hw-row hw-snake"></div>';
   heroFilm.d = { all, frame }; heroFilm.w = 0;
-  snakeBuild();
+  // 11 Dec ("bllokon"): built after Kreu is on screen, not in the same task
+  setTimeout(() => (window.requestIdleCallback || setTimeout)(snakeBuild, { timeout: 900 }), 60);
 }
 function snakeBuild() {
   const wall = $('#heroWall'), D = heroFilm.d; if (!wall || !D) return;
@@ -343,10 +344,16 @@ function home() {
   const nHox = V.groups.filter(g => !['quran', 'dua', 'komplet', 'others'].includes(g.k)).length;
   $('#heroStats').innerHTML = `<span><b id="statDua">${nDua() || '—'}</b>lutje</span><span><b>${V.videos.length}</b>ligjërata</span>${(window.DERSET || []).length ? `<span><b>${window.DERSET.length}</b>dersë në javë</span>` : ''}`;
   const d = dayNo(), ai = (d * 7 + 3) % C.A.length, a = C.A[ai];
-  $('#tAyah').innerHTML = `<span class="eyebrow">${ICON.book}${LANG === 'mk' ? 'Ајет на денот · Сура ' + esc(mkSura(a.n)) : 'Ajeti i ditës · Surja ' + esc(a.s)} ${esc(a.v)}</span>
-    <div class="qcf" style="font-size:clamp(24px,2.6vw,30px)">${qcfHTML(a.q, a.n + ':' + a.v)}</div>${ayahText(a)}
-    <div class="row-actions"><a class="act" href="#kuran">Më shumë ajete →</a></div>`;
-  homeDhikrTile(); homeCountTile(); heroFilm(); heroNext(); homeProfiles(); window.HX.dersetHome && window.HX.dersetHome();
+  // user 12 Dec 2026 ("same as Hoxhallarët"): Kreu sections with a banner (hkBan, Liqeni colours in ohri.css); Kur'ani = ONE row "Ajeti i ditës", a tap opens the ayah as a note. No hadiths here.
+  const aRef = (LANG === 'mk' ? 'Сура ' + mkSura(a.n) : 'Surja ' + a.s) + ' ' + a.v;
+  $('#tAyah').innerHTML = hkBan('Ajeti', 'i ditës', "Kur'ani", aRef) + `<details class="hk-ay"><summary><span class="ic">${ICON.book}</span><span class="t"><b>Ajeti</b> i ditës</span><span class="s">${esc(aRef)}</span><span class="go">→</span></summary>
+    <div class="hk-note"><div class="note"><div class="nar qcf">${qcfHTML(a.q, a.n + ':' + a.v)}</div><div class="nd"></div><div class="nt">${ayahText(a)}</div><div class="ns">${esc(aRef)}</div></div></div>
+    <div class="row-actions hk-ra"><a class="act" href="#mushaf">Lexo Kur'anin →</a></div></details>`;
+  const ban = (b, k, em, w, sub) => { const el = $('#v-kreu [data-b="' + b + '"]'); if (el && !el.firstChild) el.innerHTML = hkBan(k, em, w, sub); };
+  ban('ders', 'Çdo', 'javë', 'Dersët', 'Kulturë Islame Ohër');
+  ban('hox', 'Njihu', 'me hoxhën tonë', 'Profili', 'Hoxhë Sabahudin Zeqiri');
+  ban('tp', 'Zgjidh', 'një temë', 'Temat', 'Ligjëratat sipas temave');   // MK: "Предавања" is already the Dersët banner word
+  homeDhikrTile(); heroFilm(); heroNext(); homeProfiles(); window.HX.dersetHome && window.HX.dersetHome();
   $('#homeTopics').innerHTML = V.topics.filter(t => t.c).map(t => `<a class="tp" href="#video-${t.k}">${ticon(t.k)}<b>${esc(t.n)}</b><small>${t.c} video</small></a>`).join('');
   // user 4 Dec (speed): the carousel is far down the Kreu, so it is built only when the finger comes near it (was ~40% of the start-up work)
   const hc = $('#hoxCar');
@@ -379,14 +386,24 @@ function hoxList() {
 }
 const ICON_BED = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V6M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></svg>';
 function homeDhikrTile() {
-  // user 5 Dec: two SQUARE buttons (morning / evening) to enter whichever you want; words like "Dhikret e ditës"
+  // user 12 Dec 2026: "Dhikret e ditës" = poster banner + three big cards (morning, evening, before sleep); icon in its own row, never over the name
   const one = m => { const items = dItems(m), st = dState(m), done = items.filter(x => (st[x.id] || 0) >= x.x).length;
-    // user 7 Dec: + "Dhikri para gjumit" (his reference app's chapter), a wide button under the two
-    if (m === 's') return `<button class="hd-b" type="button" data-dm="s">${ICON_BED}<b>Dhikri</b><span>para gjumit</span><small>${done === items.length ? 'u krye sot ✓' : done + ' / ' + items.length}</small></button>`;
-    return `<button class="hd-b${m === mode ? ' now' : ''}" type="button" data-dm="${m}">${m === 'm' ? ICON.sun : ICON.moon}<b>Dhikri</b><span>${m === 'm' ? 'i mëngjesit' : 'i mbrëmjes'}</span><small>${done === items.length ? 'u krye sot ✓' : done + ' / ' + items.length}</small></button>`; };
-  $('#tDhikr').innerHTML = `<span class="eyebrow">${mode === 'm' ? ICON.sun : ICON.moon}Tani</span>
-    <h3 class="hd-t">Dhikret <em>e ditës</em></h3>
-    <div class="hd-two">${one('m')}${one('e')}${one('s')}</div>`;
+    const ic = m === 's' ? ICON_BED : m === 'm' ? ICON.sun : ICON.moon, sub = m === 's' ? 'para gjumit' : m === 'm' ? 'i mëngjesit' : 'i mbrëmjes';
+    return `<button class="hk-c${m === mode ? ' now' : ''}" type="button" data-dm="${m}"><span class="hk-top"><span class="ic">${ic}</span><span class="ar">→</span></span>
+      <span class="tx"><b>Dhikri</b><span class="l">${sub}</span><small>${done === items.length ? 'u krye sot ✓' : done + ' / ' + items.length}</small></span></button>`; };
+  $('#tDhikr').innerHTML = hkBan('Lexo', 'çdo ditë', 'Dhikri', 'Mëngjes · Mbrëmje · Gjumë') + `<div class="hk-dh">${one('m')}${one('e')}${one('s')}</div>`;
+}
+// poster banner (user ref 12 Dec: white paper, dark curved band with a glow + thin arcs in the app colour, big white word with halftone, serif + script above)
+function hkBan(k, em, w, sub) {
+  const g = 'hkg' + w.replace(/[^a-z]/gi, '');
+  return `<div class="bn" role="presentation"><svg class="band" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs>
+  <radialGradient id="${g}" cx="50%" cy="22%" r="55%"><stop offset="0" style="stop-color:var(--sun)" stop-opacity=".75"/><stop offset=".45" stop-color="#0f4d5c" stop-opacity=".5"/><stop offset="1" stop-color="#081d2e" stop-opacity="0"/></radialGradient>
+  <linearGradient id="${g}b" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#14405c"/><stop offset="1" stop-color="#081d2e"/></linearGradient></defs>
+  <path d="M0 26 C30 8 70 4 100 14 L100 80 C70 66 30 66 0 80 Z" fill="url(#${g}b)"/><path d="M0 26 C30 8 70 4 100 14 L100 80 C70 66 30 66 0 80 Z" fill="url(#${g})"/>
+  <path d="M8 21 C35 6 66 3 92 9" fill="none" style="stroke:var(--sun)" stroke-width="1.6" vector-effect="non-scaling-stroke"/><path d="M10 81 C36 70 64 70 90 79" fill="none" style="stroke:var(--sun)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+  <div class="in"><div class="k"><span>${k}</span><em>${em}</em></div><h2 class="w">${w}</h2>
+  <svg class="sw" viewBox="0 0 300 22" aria-hidden="true"><path d="M6 15 C90 6 200 4 294 8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M40 19 C120 13 200 12 270 14" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/></svg></div>
+  <div class="s">${esc(sub)}</div></div>`;
 }
 $('#tDhikr').addEventListener('click', e => {
   const b = e.target.closest('[data-dm]'); if (!b) return;
@@ -394,6 +411,7 @@ $('#tDhikr').addEventListener('click', e => {
   setTimeout(() => { dhikr(); $('#dhGo').click(); }, 350);
 });
 function homeCountTile() {
+  if (!$('#tCount')) return;   // user 12 Dec: not on Kreu any more (Numëruesi is in the menu)
   const t = store.get('cnt-' + today(), 0);
   $('#tCount').innerHTML = `<span class="eyebrow">Numëruesi</span>
     <div style="display:flex;align-items:end;gap:14px;flex-wrap:wrap"><span style="font:800 64px/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums">${t}</span><span style="color:var(--muted);font-weight:600;padding-bottom:8px">herë dhikër sot me numëruesin</span></div>
@@ -455,7 +473,7 @@ const F_ = id => (window.MB_FULL || {})[id];
 // text of one dua: surahs (Ihlas, Felek, Nas) each as its own block with the name in extra bold and space after it
 window.HX.duaBody = (p, TSf, sqClean) => {
   const F = F_(p.id);
-  if (F && F.parts) return `<p class="sq">${TSf(sqClean(p.sq.split('\n\n')[0]))}</p>` + F.parts.map(s => `<div class="sura-b"><h4 class="sura-h">${esc(s.n)}</h4>
+  if (F && F.parts) return (p.sq ? `<p class="sq">${TSf(sqClean(p.sq.split('\n\n')[0]))}</p>` : '') + F.parts.map(s => `<div class="sura-b"><h4 class="sura-h">${esc(s.n)}</h4>
       <p class="ar" lang="ar" dir="rtl">${esc(s.ar)}</p><p class="tr">${esc(s.tr)}</p><p class="sq">${esc(s.sq)}</p></div>`).join('');
   return `<p class="ar" lang="ar" dir="rtl">${esc(p.ar)}</p><p class="tr">${esc(p.tr)}</p><p class="sq">${TSf(sqClean(p.sq))}</p>`;
 };
@@ -467,9 +485,10 @@ function dBody(d) {
       + (d.parts || []).map(x => `<div class="sura-b"><h4 class="sura-h">${esc(x.n)}</h4><p class="ar" lang="ar" dir="rtl">${esc(x.ar)}</p><p class="sq">${esc(x.sq)}</p></div>`).join('')
       + `${d.note ? `<p class="dz-note">${B(d.note)}</p>` : ''}`; }
   if (d.ref) return `${d.ar ? `<p class="ar" lang="ar" dir="rtl">${esc(d.ar)}</p>` : ''}<p class="tr">${esc(d.tr)}</p>${d.sq ? `<p class="sq">${TS(d.sq)}</p>` : ''}${d.note ? `<p class="dz-note">${TS(d.note)}</p>` : ''}`;
+  // user 11 Dec: Ihlas, Felek, Nas (Dhikri, page 2): no explaining text above the surahs ("s'ka nevojë"), only the three surahs
+  if (F_(d.id) && F_(d.id).parts) return window.HX.duaBody(Object.assign({}, d, { sq: '' }), TS, x => x);
   const S = (window.DH_SIMPLE || {})[d.id], simple = S && (dMode === 'e' && S.e ? S.e : S.m);
   if (!simple) return window.HX.duaBody(d, TS, dClean);
-  if (F_(d.id) && F_(d.id).parts) return window.HX.duaBody(Object.assign({}, d, { sq: simple }), TS, x => x);
   return `<p class="ar" lang="ar" dir="rtl">${esc(d.ar)}</p><p class="tr">${esc(d.tr)}</p><p class="sq sq-simple">${TS(simple)}</p>
     <details class="sq-full"><summary>Përkthimi i plotë</summary><p class="sq">${TS(dClean(d.sq))}</p></details>`;
 }
@@ -582,7 +601,7 @@ document.addEventListener('keydown', e => { if (e.code === 'Space' && cur === 'n
 $$('[data-goal]').forEach(b => b.onclick = () => { cGoal = +b.dataset.goal; store.set('cgoal', cGoal); counter(); });
 let cResetArm = 0;
 $('#cReset').onclick = () => { if (Date.now() - cResetArm > 3000) { cResetArm = Date.now(); toast('Prek prapë "Zero sot" për t’i fshirë numrat e sotëm'); return; } cResetArm = 0; store.set(cpKey(), {}); store.set('cnt-' + today(), 0); counter(); homeCountTile(); };
-$('#tCount').addEventListener('click', e => { const b = e.target.closest('[data-ph]'); if (b) { cPh = +b.dataset.ph; store.set('cph', cPh); } });
+$('#tCount') && $('#tCount').addEventListener('click', e => { const b = e.target.closest('[data-ph]'); if (b) { cPh = +b.dataset.ph; store.set('cph', cPh); } });
 
 /* ---------- videos ---------- */
 
@@ -812,23 +831,36 @@ function hoxCarousel() {
 /* user 1 Dec: a name tag must NEVER cover a hoxha's head or face. Measured in the real layout (offsets ignore the strip's
    rotation/animation): head box from data/facetop.js (h = top of kufi/hair, t..b face, x0..x1 face columns).
    No title on the card -> tag goes to the bottom; with a title -> the photo is made a little smaller until it is clear. */
+// 11 Dec ("bllokon"): photos that finish loading are checked together in one frame (each one alone forced a full layout)
+const ftQ = new Set();
+function ftLater(el) { ftQ.add(el); clearTimeout(ftLater.r); ftLater.r = setTimeout(() => requestAnimationFrame(() => { const a = [...ftQ]; ftQ.clear(); a.forEach(x => x.isConnected && fixTags(x)); }), 180); }
 function fixTags(root) {
-  const FT = window.FACETOP || {};
+  // 11 Dec: all cards are measured together (read all, then write all), so the page is laid out a few times, not once per card
+  const FT = window.FACETOP || {}, L = [];
   (root || document).querySelectorAll('.pc-hero[data-k]').forEach(h => {
     const k = h.dataset.k, F = FT[k] || FT['hox:' + k], img = h.querySelector('img'), tag = h.querySelector('.pc-tag');
     if (!F || !img || !tag) return;
-    if (!img.complete || !img.naturalWidth) { img.addEventListener('load', () => fixTags(h.parentNode), { once: true }); return; }
-    const hit = () => { const iw = img.offsetWidth, ih = img.offsetHeight, il = img.offsetLeft, it = img.offsetTop;
-      if (!iw || !ih) return false;
-      const hl = il + F.x0 * iw - 8, hr = il + F.x1 * iw + 8, ht = it + (F.h || F.t) * ih, hb = it + (F.b || F.t + .3) * ih;
-      const tl = tag.offsetLeft, tr = tl + tag.offsetWidth, tt = tag.offsetTop, tb = tt + tag.offsetHeight;
-      return tb > ht + 2 && tt < hb && tr > hl && tl < hr; };
-    if (!hit()) return;
-    const card = h.closest('.hf, .cf, .fr');
-    if (!h.querySelector('.pc-title') && card) { card.classList.add('tagdown'); if (!hit()) return; card.classList.toggle('tagdown', false); }
-    let pct = 100 * img.offsetHeight / h.offsetHeight;
-    while (hit() && pct > 52) { pct -= 4; img.style.height = pct.toFixed(1) + '%'; }
+    if (!img.complete || !img.naturalWidth) { img.addEventListener('load', () => ftLater(h.parentNode), { once: true }); return; }
+    L.push({ h, F, img, tag, card: h.closest('.hf, .cf, .fr') });
   });
+  const hit = ({ img, tag, F }) => { const iw = img.offsetWidth, ih = img.offsetHeight, il = img.offsetLeft, it = img.offsetTop;
+    if (!iw || !ih) return false;
+    const hl = il + F.x0 * iw - 8, hr = il + F.x1 * iw + 8, ht = it + (F.h || F.t) * ih, hb = it + (F.b || F.t + .3) * ih;
+    const tl = tag.offsetLeft, tr = tl + tag.offsetWidth, tt = tag.offsetTop, tb = tt + tag.offsetHeight;
+    return tb > ht + 2 && tt < hb && tr > hl && tl < hr; };
+  let A = L.filter(hit); if (!A.length) return;
+  // no title on the card -> try the tag at the bottom first
+  const D = new Set(A.filter(o => !o.h.querySelector('.pc-title') && o.card));
+  D.forEach(o => o.card.classList.add('tagdown'));
+  A = A.filter(o => !D.has(o) || hit(o));
+  A.forEach(o => { if (D.has(o)) o.card.classList.remove('tagdown'); });
+  // still covering the head -> the photo gets a little smaller until it is clear
+  A.forEach(o => { o.pct = 100 * o.img.offsetHeight / o.h.offsetHeight; });
+  A = A.filter(o => o.pct > 52 && hit(o));
+  while (A.length) {
+    A.forEach(o => { o.pct -= 4; o.img.style.height = o.pct.toFixed(1) + '%'; });
+    A = A.filter(o => o.pct > 52 && hit(o));
+  }
 }
 window.HX.fixTags = fixTags;
 let ftW = innerWidth; addEventListener('resize', () => { if (innerWidth === ftW) return; ftW = innerWidth; clearTimeout(fixTags.t); fixTags.t = setTimeout(() => fixTags(), 300); });
