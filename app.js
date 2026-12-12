@@ -351,7 +351,7 @@ function home() {
     <div class="row-actions hk-ra"><a class="act" href="#mushaf">Lexo Kur'anin →</a></div></details>`;
   const ban = (b, k, em, w, sub) => { const el = $('#v-kreu [data-b="' + b + '"]'); if (el && !el.firstChild) el.innerHTML = hkBan(k, em, w, sub); };
   ban('ders', 'Çdo', 'javë', 'Dersët', 'Kulturë Islame Ohër');
-  ban('hox', 'Njihu', 'me hoxhën tonë', 'Profili', 'Hoxhë Sabahudin Zeqiri');
+  ban('hox', 'Njihu', 'me hoxhën', 'Profili', 'Hoxhë Sabahudin Zeqiri');
   ban('tp', 'Zgjidh', 'një temë', 'Temat', 'Ligjëratat sipas temave');   // MK: "Предавања" is already the Dersët banner word
   homeDhikrTile(); heroFilm(); heroNext(); homeProfiles(); window.HX.dersetHome && window.HX.dersetHome();
   $('#homeTopics').innerHTML = V.topics.filter(t => t.c).map(t => `<a class="tp" href="#video-${t.k}">${ticon(t.k)}<b>${esc(t.n)}</b><small>${t.c} video</small></a>`).join('');

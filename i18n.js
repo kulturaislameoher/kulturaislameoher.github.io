@@ -29,7 +29,7 @@ const D = {
   'Hadithi': 'Хадис', 'Ajeti': 'Ајет', 'i ditës': 'на денот', 'Njihu me': 'Запознај ги', 'hoxhallarët': 'оџите', 'Hoxhallarët': 'Оџите',
   'Sipas': 'По', 'temave': 'теми', 'Zgjidh një temë': 'Избери тема', 
   // Kulturë Islame Ohër, Kreu banners 12 Dec 2026
-  'Çdo': 'Секоја', 'Njihu': 'Запознај го', 'Profili': 'Профил', 'me hoxhën tonë': 'нашиот хоџа', 'Zgjidh': 'Избери', 'një temë': 'тема', 'Temat': 'Теми', 'javë': 'недела', "Lexo Kur'anin →": 'Читај го Куранот →',
+  'Çdo': 'Секоја', 'Njihu': 'Запознај го', 'Profili': 'Профил', 'me hoxhën': 'хоџата', 'Zgjidh': 'Избери', 'një temë': 'тема', 'Temat': 'Теми', 'javë': 'недела', "Lexo Kur'anin →": 'Читај го Куранот →',
   // menyja
   'Kalendari islam': 'Исламски календар', 'Kalendari hixhri': 'Хиџретски календар', 'Ramazani': 'Рамазан', 'Ditët që vijnë': 'Наредни важни денови', '12 muajt e vitit': '12-те месеци од годината', 'rrëshqit anash →': 'лизгај настрана →', 'Fillimi i muajve varet nga shikimi i hënës: kur BFI e shpall ndryshe, data mund të lëvizë një ditë.': 'Почетокот на месеците зависи од гледањето на месечината: кога ИВЗ ќе објави поинаку, датумот може да се помести за еден ден.',
   'Kujtesë për dhikër në ora 16:00': 'Потсетник за зикр во 16:00', 'Salavat natën e xhuma': 'Салават ноќта на џума', 'Sureja El-Kehf ditën e xhuma': 'Сурата Ел-Кехф на џума',

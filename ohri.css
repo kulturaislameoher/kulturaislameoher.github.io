@@ -246,3 +246,11 @@ html.lite .ko-times .hnext{backdrop-filter:none;-webkit-backdrop-filter:none;bac
 .bn .sw{margin-top:2px;width:min(36%,240px);height:16px;opacity:.85}
 .bn .s{font:600 clamp(10px,1.3vw,14px)/1 KoMont,sans-serif;letter-spacing:.3em;bottom:8%}
 @media (max-width:700px){.bn .in{padding-bottom:14%}.bn .s{letter-spacing:.2em;font-size:10.5px}}
+
+/* 12 Dec 2026 (user: "njëra është më lart se tjetra ... zvogëloji që të dalin njëjtë"): every banner the same — the small line above is short and
+   centred (never reaches the curve at the sides), the same sizes in every banner, the block sits in the middle of the dark band */
+.bn .in{padding:0 0 3%}
+.bn .k{font-size:clamp(12px,1.5vw,16px);letter-spacing:.16em;gap:8px;white-space:nowrap;max-width:72%;justify-content:center}
+.bn .k em{font-size:clamp(16px,2vw,22px)}
+.bn .w{font-size:clamp(42px,8.6vw,104px);margin-top:4px}
+@media (max-width:700px){.bn .in{padding-bottom:1%}}
