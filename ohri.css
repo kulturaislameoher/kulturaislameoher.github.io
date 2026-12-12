@@ -231,3 +231,18 @@ html.lite .ko-times .hnext{backdrop-filter:none;-webkit-backdrop-filter:none;bac
 .note{font-family:var(--body)}
 .hk-ra .act{background:#10304a!important;font-family:var(--body)!important}.hk-ra .act svg{color:#9fe3e8}
 .hk-more a{font-family:var(--body);color:var(--sun)}
+
+/* 12 Dec 2026 (user: "përmirësoji fontet, çoji më lart, më mirë"): banner text in Montserrat (has Albanian + Macedonian letters),
+   higher in the band, the big word solid and clear (no halftone fade that hid half the word) */
+@font-face{font-family:KoMont;src:url(fonts/mont-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:KoMont;src:url(fonts/mont-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:KoMont;src:url(fonts/mont-600i.woff2) format("woff2");font-weight:600;font-style:italic;font-display:swap}
+.bn .in{padding:0 0 12%;justify-content:center;gap:4px}
+.bn .k{font:500 clamp(14px,1.7vw,18px)/1 KoMont,sans-serif;letter-spacing:.2em;gap:10px;color:#fff;align-items:center}
+.bn .k em{font:italic 600 clamp(18px,2.4vw,26px)/1 KoMont,sans-serif;letter-spacing:0;color:#9fe3e8;text-transform:none}
+.bn .w{font:800 clamp(44px,9vw,112px)/1.02 KoMont,sans-serif;letter-spacing:-.03em;margin:6px 0 0;padding:0 .06em;
+  background-image:linear-gradient(180deg,#ffffff 0%,#ffffff 55%,#cfeff2 100%);background-size:100% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 14px rgba(0,0,0,.45)) drop-shadow(0 0 22px rgba(108,195,201,.25))}
+.bn .sw{margin-top:2px;width:min(36%,240px);height:16px;opacity:.85}
+.bn .s{font:600 clamp(10px,1.3vw,14px)/1 KoMont,sans-serif;letter-spacing:.3em;bottom:8%}
+@media (max-width:700px){.bn .in{padding-bottom:14%}.bn .s{letter-spacing:.2em;font-size:10.5px}}
